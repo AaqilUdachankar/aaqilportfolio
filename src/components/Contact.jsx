@@ -57,16 +57,16 @@ export default function Contact() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-5 flex justify-center"
         >
-          <div className="relative inline-flex items-center gap-3 rounded-full border border-ink/10 bg-surface/90 py-1.5 pl-1.5 pr-4 shadow-soft backdrop-blur-sm">
+          <div className="relative inline-flex items-center gap-4 rounded-full border border-ink/10 bg-surface/92 py-2 pl-2 pr-5 shadow-soft backdrop-blur-sm">
             <img
-              src="/portrait-cutout.png"
+              src={PROFILE.portraitUrl}
               alt={PROFILE.fullName}
-              className="h-11 w-11 rounded-full bg-subtle object-cover object-top"
+              className="h-14 w-14 rounded-full bg-subtle object-cover object-top sm:h-16 sm:w-16"
             />
             <div className="text-left">
-              <div className="text-xs font-semibold text-ink">{PROFILE.fullName}</div>
-              <div className="flex items-center gap-1.5 text-[10px] font-medium text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#68C70A]" aria-hidden="true" />
+              <div className="text-sm font-semibold text-ink">{PROFILE.fullName}</div>
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+                <span className="h-2 w-2 rounded-full bg-[#68C70A]" aria-hidden="true" />
                 <span>{PROFILE.availability}</span>
               </div>
             </div>
@@ -105,12 +105,14 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.6, delay: 0.26 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-4 flex flex-wrap items-center justify-center gap-5 text-[11px] font-medium text-ink/70"
         >
-          <button
+          <motion.button
             type="button"
             onClick={handleCopyEmail}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.92 }}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
           >
             {copied ? (
@@ -124,15 +126,17 @@ export default function Contact() {
                 <span>{PROFILE.email}</span>
               </>
             )}
-          </button>
+          </motion.button>
 
           <span aria-hidden="true" className="text-ink/25">
             ·
           </span>
 
-          <button
+          <motion.button
             type="button"
             onClick={handleDownloadResume}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.92 }}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
           >
             {downloaded ? (
@@ -146,7 +150,7 @@ export default function Contact() {
                 <span>Download Resume</span>
               </>
             )}
-          </button>
+          </motion.button>
         </motion.div>
 
         <AnimatePresence initial={false}>

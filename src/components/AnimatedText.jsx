@@ -8,7 +8,7 @@ export function SplitWords({
   mutedFromIndex = Infinity,
   mutedClassName = 'text-muted/70',
   delay = 0,
-  stagger = 0.04,
+  stagger = 0.045,
   immediate = false,
   ready = true,
 }) {
@@ -27,14 +27,14 @@ export function SplitWords({
         return (
           <motion.span
             key={`${word}-${idx}`}
-            initial={{ y: 16, opacity: 0.12 }}
+            initial={{ y: 20, opacity: 0.12 }}
             animate={
               shouldAnimate
                 ? { y: 0, opacity: 1 }
-                : { y: 16, opacity: 0.12 }
+                : { y: 20, opacity: 0.12 }
             }
             transition={{
-              duration: 0.48,
+              duration: 0.55,
               delay: delay + idx * stagger,
               ease: [0.22, 1, 0.36, 1],
             }}
@@ -62,8 +62,8 @@ export function RevealLine({
   return (
     <div ref={containerRef} className={className}>
       <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={shouldAnimate ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
+        initial={{ y: 24, opacity: 0 }}
+        animate={shouldAnimate ? { y: 0, opacity: 1 } : { y: 24, opacity: 0 }}
         transition={{
           duration: 0.65,
           delay,

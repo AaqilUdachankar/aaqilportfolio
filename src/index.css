@@ -33,17 +33,19 @@
 /* Signature soft radial chartreuse/lime aura matching the inspo aesthetic */
 .lime-aura-hero {
   background:
-    radial-gradient(ellipse 68% 48% at 50% 56%, rgba(164, 240, 43, 0.72) 0%, rgba(184, 249, 77, 0.36) 45%, rgba(244, 245, 243, 0) 76%);
+    radial-gradient(ellipse 46% 52% at 16% 58%, rgba(164, 243, 32, 0.72) 0%, rgba(184, 249, 77, 0.25) 55%, rgba(244, 245, 243, 0) 82%),
+    radial-gradient(ellipse 46% 52% at 84% 55%, rgba(154, 238, 24, 0.78) 0%, rgba(184, 249, 77, 0.28) 55%, rgba(244, 245, 243, 0) 82%),
+    radial-gradient(ellipse 92% 58% at 50% 56%, rgba(168, 244, 42, 0.82) 0%, rgba(188, 250, 82, 0.48) 46%, rgba(244, 245, 243, 0) 80%);
 }
 
 .lime-aura-soft {
   background:
-    radial-gradient(ellipse 58% 48% at 50% 50%, rgba(164, 240, 43, 0.32) 0%, rgba(184, 249, 77, 0.14) 48%, rgba(244, 245, 243, 0) 78%);
+    radial-gradient(ellipse 68% 52% at 50% 50%, rgba(164, 240, 43, 0.42) 0%, rgba(184, 249, 77, 0.18) 48%, rgba(244, 245, 243, 0) 78%);
 }
 
 .lime-aura-cta {
   background:
-    radial-gradient(ellipse 92% 66% at 50% 50%, rgba(164, 240, 43, 0.85) 0%, rgba(184, 249, 77, 0.45) 48%, rgba(244, 245, 243, 0) 80%);
+    radial-gradient(ellipse 96% 68% at 50% 50%, rgba(162, 242, 34, 0.9) 0%, rgba(184, 249, 77, 0.5) 48%, rgba(244, 245, 243, 0) 82%);
 }
 
 .lime-showcase-gradient {
@@ -70,6 +72,26 @@
 @keyframes marquee-right {
   0% {
     transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
   }
 
   100% {
@@ -121,10 +143,33 @@
   animation: marquee-left 26s linear infinite;
 }
 
+.animate-marquee-up {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  will-change: transform;
+  animation: marquee-up 34s linear infinite;
+}
+
+.animate-marquee-down {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  will-change: transform;
+  animation: marquee-down 34s linear infinite;
+}
+
 .marquee-pause:hover .animate-marquee-left,
 .marquee-pause:hover .animate-marquee-right,
-.marquee-pause:hover .animate-marquee-fast {
+.marquee-pause:hover .animate-marquee-fast,
+.marquee-pause:hover .animate-marquee-up,
+.marquee-pause:hover .animate-marquee-down {
   animation-play-state: paused;
+}
+
+.marquee-edge-fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 9%, black 91%, transparent 100%);
 }
 
 .animate-float-gentle {

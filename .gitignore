@@ -32,6 +32,22 @@ coverage/
 # Deployment
 .vercel/
 
+# Unused local source & inspiration images (live assets are bundled from src/assets/)
+/*.png
+/*.jpg
+/*.jpeg
+/*.jfif
+/*.webp
+inspo portfolio.webp
+inspo portfolio 1.webp
+aaqilimage.jfif
+aaqilnewimage.png
+aaqil-portrait.jpeg
+zypherai-hero.jpeg
+zypherai-steps.jpeg
+zypherai-themes.jpeg
+zypherai-widget.jpeg
+
 # Editor & IDE directories
 .vscode/*
 !.vscode/extensions.json

@@ -1,12 +1,21 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 
 export default function ProjectCard({ project, onOpenProject, index = 0 }) {
+  const cardRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+
   return (
     <motion.article
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      ref={cardRef}
+      initial={{ opacity: 0, y: 34, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
         duration: 0.65,
@@ -15,8 +24,12 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
       }}
       className="project-card group flex flex-col"
     >
-      {/* Natural Aspect Ratio Container so Monitor + Stand + Mobile never clip */}
-      <div
+      {/* Natural Aspect Ratio Container with Hover Lift & Tactile Tap */}
+      <motion.div
+        style={{ y: parallaxY }}
+        whileHover={{ y: -6 }}
+        whileTap={{ scale: 0.98 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
         data-cursor="VIEW"
         role="button"
         tabIndex={0}
@@ -28,50 +41,55 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
           }
         }}
         aria-label={`Open ${project.title} details`}
-        className="relative overflow-hidden rounded-[22px] border border-ink/8 bg-surface p-2.5 shadow-soft transition-all duration-500 ease-editorial group-hover:-translate-y-1.5 group-hover:shadow-card sm:p-3"
+        className="relative overflow-hidden rounded-[22px] border border-ink/8 bg-surface p-2.5 shadow-soft transition-shadow duration-500 ease-editorial group-hover:shadow-card sm:p-3"
       >
         <div className="aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-ink/6">
           <ProjectVisual type={project.visualType} />
         </div>
 
-        {/* Floating Visit Live Site Badge */}
+        {/* Floating Visit Live Site Badge placed cleanly in top-right */}
         {project.liveUrl && (
-          <a
+          <motion.a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
             aria-label={`Visit live site for ${project.title}`}
-            className="absolute left-5 bottom-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md backdrop-blur-sm transition-all duration-300 hover:bg-lime hover:text-ink"
+            className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md backdrop-blur-sm transition-colors duration-300 hover:bg-lime hover:text-ink"
           >
             <span>Visit Site</span>
             <ArrowUpRight className="h-3 w-3" />
-          </a>
+          </motion.a>
         )}
-      </div>
+      </motion.div>
 
       {/* Bottom Title + Tags & Visit Link */}
       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => onOpenProject(project)}
             className="text-left text-base font-medium tracking-tight text-ink transition-colors hover:text-muted sm:text-lg"
           >
             {project.title}
-          </button>
+          </motion.button>
 
           {project.liveUrl && (
-            <a
+            <motion.a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               aria-label={`Open ${project.title} live website`}
               className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2.5 py-0.5 text-[10px] font-semibold text-ink transition-colors hover:bg-lime hover:text-ink"
             >
               <span>Live</span>
               <ArrowUpRight className="h-3 w-3" />
-            </a>
+            </motion.a>
           )}
         </div>
 
@@ -79,7 +97,7 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-ink/10 bg-surface px-3 py-1 text-[11px] font-medium text-muted"
+              className="rounded-full border border-ink/10 bg-surface px-3 py-1 text-[11px] font-medium text-muted transition-colors group-hover:border-ink/20"
             >
               {tag}
             </span>

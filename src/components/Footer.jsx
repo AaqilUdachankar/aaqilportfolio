@@ -1,5 +1,6 @@
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { PROFILE } from '../data/profile';
-import { RevealLine } from './AnimatedText';
 
 const FOOTER_LINKS = [
   { id: 'hero', label: 'Home' },
@@ -11,6 +12,13 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const footerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ['start end', 'end end'],
+  });
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [48, 0]);
+  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.7], [0.25, 1]);
 
   const scrollTo = (id) => {
     if (id === 'hero') {
@@ -21,13 +29,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="overflow-hidden bg-canvas pt-6 text-ink">
+    <footer ref={footerRef} className="overflow-hidden bg-canvas pt-6 text-ink">
       <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {FOOTER_LINKS.map((link) => (
-            <a
+            <motion.a
               key={link.id}
               href={`#${link.id}`}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.94 }}
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo(link.id);
@@ -35,7 +45,7 @@ export default function Footer() {
               className="text-xs font-medium text-ink/80 transition-colors hover:text-ink"
             >
               {link.label}
-            </a>
+            </motion.a>
           ))}
         </nav>
 
@@ -44,16 +54,17 @@ export default function Footer() {
         </span>
       </div>
 
-      {/* Massive Full-Bleed Cropped Serif Italic Wordmark with Masked Slide-Up */}
+      {/* Scroll-driven rising Footer Wordmark */}
       <div
         aria-hidden="true"
-        className="mt-6 select-none overflow-hidden px-2 text-center sm:mt-8"
+        className="mt-6 select-none overflow-hidden px-3 pb-3 text-center sm:mt-8 sm:pb-4"
       >
-        <RevealLine delay={0.1}>
-          <div className="-mb-[0.17em] whitespace-nowrap font-serif text-[clamp(3.6rem,15.2vw,14rem)] italic leading-[0.86] tracking-tight text-ink">
-            {PROFILE.fullName}
-          </div>
-        </RevealLine>
+        <motion.div
+          style={{ y: wordmarkY, opacity: wordmarkOpacity }}
+          className="whitespace-nowrap font-serif text-[clamp(2.85rem,12.8vw,11.8rem)] italic leading-[0.98] tracking-tight text-ink"
+        >
+          {PROFILE.fullName}
+        </motion.div>
       </div>
     </footer>
   );

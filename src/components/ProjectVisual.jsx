@@ -1,32 +1,13 @@
 import { useState } from 'react';
 import {
   ArrowRight,
-  Calendar,
   Check,
-  Globe,
   QrCode,
   Users,
   Workflow,
 } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { DesktopMonitorMockup } from './DeviceMockup';
-
-function BrowserChrome({ domain }) {
-  return (
-    <div className="flex shrink-0 items-center justify-between border-b border-black/8 bg-white px-3 py-1.5 text-black/50">
-      <div className="flex items-center gap-1">
-        <span className="h-1.5 w-1.5 rounded-full bg-black/20" />
-        <span className="h-1.5 w-1.5 rounded-full bg-black/20" />
-        <span className="h-1.5 w-1.5 rounded-full bg-black/20" />
-      </div>
-      <div className="flex items-center gap-1 rounded-full bg-black/[0.04] px-2.5 py-0.5 font-mono text-[8.5px] text-black/60">
-        <Globe className="h-2.5 w-2.5" />
-        <span className="max-w-[175px] truncate">{domain}</span>
-      </div>
-      <span className="w-6" />
-    </div>
-  );
-}
 
 export default function ProjectVisual({ type, compact = false }) {
   const [qrPalette, setQrPalette] = useState(0);
@@ -37,65 +18,10 @@ export default function ProjectVisual({ type, compact = false }) {
       <DesktopMonitorMockup
         desktopImage={project.desktopImage}
         mobileImage={project.mobileImage}
-        mobileCropCenter={project.mobileCropCenter}
         domain={project.domainLabel}
         title={project.title}
         compact={compact}
       />
-    );
-  }
-
-  if (type === 'mentora') {
-    return (
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#F2F3EF] via-[#EAECE6] to-[#E2E5DC] p-3 sm:p-5">
-        <div className="flex w-[90%] flex-col items-center transition-transform duration-700 ease-editorial group-hover:scale-[1.02]">
-          <div className="w-full overflow-hidden rounded-t-[11px] border-[4px] border-[#1D1F1C] bg-[#F7F9F7] text-[#17201C] shadow-[0_18px_36px_-12px_rgba(22,24,21,0.35)] sm:border-[5px]">
-            <BrowserChrome domain="mentora-aqzh.vercel.app" />
-            <div className="flex flex-col justify-between p-3.5 sm:p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#1C6B4A]" />
-                  <span className="text-[11px] font-bold tracking-tight">Mentora</span>
-                </div>
-                <span className="rounded-full bg-[#E3F2EA] px-2 py-0.5 text-[8.5px] font-semibold text-[#1C6B4A]">
-                  Mentor Hub
-                </span>
-              </div>
-
-              <div className="my-2.5 grid grid-cols-12 gap-2">
-                <div className="col-span-7 rounded-lg border border-black/8 bg-white p-2.5 shadow-sm">
-                  <div className="text-[8px] font-medium uppercase tracking-[0.08em] text-[#5B6861]">
-                    1:1 Guidance
-                  </div>
-                  <div className="mt-0.5 text-xs font-semibold leading-tight text-[#17201C]">
-                    Find Your Right Mentor
-                  </div>
-                  <div className="mt-2 flex items-center gap-1">
-                    <span className="rounded-full bg-[#1C6B4A] px-2 py-0.5 text-[8px] font-medium text-white">
-                      Book Session
-                    </span>
-                    <span className="rounded-full bg-[#EDF2EF] px-2 py-0.5 text-[8px] text-[#35423B]">
-                      Roadmaps
-                    </span>
-                  </div>
-                </div>
-
-                <div className="col-span-5 flex flex-col justify-between rounded-lg bg-[#162921] p-2.5 text-white">
-                  <div className="flex items-center justify-between text-[8px] text-emerald-300">
-                    <span>Next Slot</span>
-                    <Calendar className="h-2.5 w-2.5" />
-                  </div>
-                  <div className="text-[10.5px] font-semibold">Design Review</div>
-                  <div className="font-mono text-[8px] text-white/65">45 min · Live</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="h-2.5 w-full rounded-b-[6px] bg-gradient-to-b from-[#2A2D28] to-[#1D1F1C]" />
-          <div className="h-2.5 w-6 bg-gradient-to-b from-[#B9BCB5] to-[#D4D6D0]" />
-          <div className="h-1 w-16 rounded-full bg-[#B8BBB4]" />
-        </div>
-      </div>
     );
   }
 

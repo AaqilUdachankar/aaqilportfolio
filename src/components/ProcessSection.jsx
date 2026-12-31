@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
-import { Award, Briefcase } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Award, Briefcase, Cpu } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/experience';
 import { RevealLine, SplitWords } from './AnimatedText';
 
@@ -9,36 +10,49 @@ const PROCESS_STEPS = [
     title: 'Discover',
     description:
       'Understanding user goals, product flows, and technical constraints through research and clear wireframing.',
-    tilt: 'lg:-rotate-2 lg:translate-y-3',
+    rotateDeg: -4,
+    offsetClass: 'md:mt-12 md:-mr-4 md:z-10',
   },
   {
     num: '02',
     title: 'Design',
     description:
       'Transforming insights into clean Figma systems, responsive React interfaces, and purposeful motion.',
-    tilt: 'lg:rotate-1 lg:-translate-y-2',
+    rotateDeg: -1,
+    offsetClass: 'md:mt-0 md:z-20',
   },
   {
     num: '03',
     title: 'Deliver',
     description:
-      'Integrating full-stack APIs and AI workflows, refining accessibility, and shipping polished web products.',
-    tilt: 'lg:rotate-2 lg:translate-y-4',
+      'Integrating full-stack APIs and Gen AI workflows, refining accessibility, and shipping polished web products.',
+    rotateDeg: 4,
+    offsetClass: 'md:mt-14 md:-ml-4 md:z-10',
   },
 ];
 
 export default function ProcessSection() {
+  const sectionRef = useRef(null);
+  const [activeStep, setActiveStep] = useState('02');
+  const [highlightedExp, setHighlightedExp] = useState('hackvyuha');
   const intern = EXPERIENCE_ITEMS[0];
   const hackathon = EXPERIENCE_ITEMS[1];
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const cardsY = useTransform(scrollYProgress, [0, 1], [18, -18]);
 
   return (
     <section
       id="process"
+      ref={sectionRef}
       className="relative overflow-hidden bg-canvas py-20 sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="lime-aura-soft animate-aura-breathe pointer-events-none absolute inset-x-0 top-16 mx-auto h-[440px] max-w-[1200px]"
+        className="lime-aura-soft animate-aura-breathe pointer-events-none absolute inset-x-0 top-16 mx-auto h-[460px] max-w-[1200px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
@@ -53,97 +67,156 @@ export default function ProcessSection() {
           </h2>
         </div>
 
-        {/* 3 Tilted Process Cards with Animated SVG Connectors */}
-        <div className="relative mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7">
+        {/* Crossed, Staggered, Interlocking 3-Card Layout matching Inspo 1:1 */}
+        <motion.div
+          style={{ y: cardsY }}
+          className="relative mx-auto mt-14 grid max-w-[980px] grid-cols-1 items-start gap-6 md:grid-cols-3 md:gap-0"
+        >
+          {/* Hand-drawn Lime Loop Connectors floating above the crossed cards */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 900 180"
-            className="pointer-events-none absolute inset-x-0 top-6 z-20 hidden h-40 w-full md:block"
+            viewBox="0 0 980 280"
+            className="pointer-events-none absolute inset-0 z-30 hidden h-full w-full md:block"
             fill="none"
           >
+            {/* Arc from top-right of Card 01 to empty corner left of 02 */}
             <motion.path
-              d="M250 55 C285 18, 330 22, 352 52"
-              stroke="#97E823"
+              d="M282 92 C308 42, 336 26, 372 46"
+              stroke="#9AE824"
               strokeWidth="2.5"
               strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0 }}
               whileInView={{ pathLength: 1, opacity: 1 }}
               viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 1.0, delay: 0.25, ease: 'easeOut' }}
+              transition={{ duration: 1.0, delay: 0.2, ease: 'easeOut' }}
             />
-            <circle cx="250" cy="55" r="4" fill="#97E823" />
+            <circle cx="282" cy="92" r="4.5" fill="#9AE824" />
+            <circle cx="372" cy="46" r="3.5" fill="#9AE824" />
+
+            {/* Curly loop connector from Card 02 margin to open space above Deliver */}
             <motion.path
-              d="M555 110 C585 142, 622 92, 598 76 C576 62, 588 124, 650 116"
-              stroke="#97E823"
+              d="M604 166 C632 186, 656 136, 632 124 C612 114, 626 164, 668 158"
+              stroke="#9AE824"
               strokeWidth="2.5"
               strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0 }}
               whileInView={{ pathLength: 1, opacity: 1 }}
               viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 1.2, delay: 0.45, ease: 'easeOut' }}
+              transition={{ duration: 1.2, delay: 0.38, ease: 'easeOut' }}
             />
-            <circle cx="650" cy="116" r="4" fill="#97E823" />
+            <circle cx="604" cy="166" r="4.5" fill="#9AE824" />
+            <circle cx="668" cy="158" r="3.5" fill="#9AE824" />
           </svg>
 
-          {PROCESS_STEPS.map((step, idx) => (
-            <motion.article
-              key={step.num}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              whileHover={{ y: -6 }}
-              transition={{
-                duration: 0.65,
-                delay: idx * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={`process-card relative z-10 flex min-h-[240px] flex-col justify-between rounded-[22px] border border-ink/8 bg-surface/95 p-7 shadow-soft sm:min-h-[270px] ${step.tilt}`}
-            >
-              <RevealLine delay={0.1 + idx * 0.1}>
-                <span className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-                  {step.num}
-                </span>
-              </RevealLine>
+          {PROCESS_STEPS.map((step, idx) => {
+            const isSelected = activeStep === step.num;
+            return (
+              <div key={step.num} className={`relative ${step.offsetClass}`}>
+                <motion.article
+                  onClick={() => setActiveStep(step.num)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveStep(step.num);
+                    }
+                  }}
+                  initial={{ opacity: 0, y: 34, rotate: 0 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: step.rotateDeg }}
+                  viewport={{ once: true, amount: 'some' }}
+                  whileHover={{ y: -10, scale: 1.03, rotate: 0, zIndex: 40 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: idx * 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`process-card relative flex min-h-[250px] cursor-pointer flex-col justify-between rounded-[22px] border bg-[#F6F7F4]/95 p-7 shadow-[0_20px_48px_-16px_rgba(22,24,21,0.13)] backdrop-blur-sm transition-colors sm:min-h-[280px] ${isSelected ? 'border-[#8CE319]' : 'border-white'
+                    }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <RevealLine delay={0.08 + idx * 0.08}>
+                      <span className="text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+                        {step.num}
+                      </span>
+                    </RevealLine>
+                    {isSelected && (
+                      <motion.span
+                        layoutId="process-active-dot"
+                        className="h-2.5 w-2.5 rounded-full bg-[#7BE314]"
+                      />
+                    )}
+                  </div>
 
-              <div className="mt-12">
-                <h3 className="text-xl font-medium tracking-tight text-ink sm:text-2xl">
-                  <RevealLine delay={0.15 + idx * 0.1}>{step.title}</RevealLine>
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  {step.description}
-                </p>
+                  <div className="mt-14">
+                    <h3 className="text-xl font-medium tracking-tight text-ink sm:text-2xl">
+                      <RevealLine delay={0.12 + idx * 0.08}>{step.title}</RevealLine>
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+                      {step.description}
+                    </p>
+                  </div>
+                </motion.article>
               </div>
-            </motion.article>
-          ))}
-        </div>
+            );
+          })}
+        </motion.div>
 
-        {/* Two-Column Experience Highlights */}
-        <motion.div
+        {/* Two Highlighted Experience & Achievement Cards */}
+        <div
           id="experience"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-20 grid grid-cols-1 border-t border-ink/10 pt-10 md:grid-cols-2"
+          className="mt-24 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7"
         >
-          <div className="border-b border-ink/10 pb-8 md:border-b-0 md:border-r md:pr-10 md:pb-2">
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-sm leading-relaxed text-ink/85 sm:text-[15px]">
-                {intern.description}
-              </p>
-              <span className="font-serif text-3xl leading-none text-ink/25" aria-hidden="true">
+          {/* Card 1: UI/UX & Frontend Intern */}
+          <motion.article
+            onClick={() => setHighlightedExp('intern')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setHighlightedExp('intern');
+              }
+            }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            whileHover={{ y: -6, scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className={`group relative cursor-pointer overflow-hidden rounded-[24px] border p-7 shadow-card transition-all duration-300 sm:p-8 ${highlightedExp === 'intern'
+              ? 'border-[#8CE319] bg-gradient-to-br from-surface via-surface to-lime/15'
+              : 'border-ink/10 bg-surface hover:border-[#8CE319]/60'
+              }`}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-lime/20 blur-2xl transition-opacity duration-300 group-hover:bg-lime/35"
+            />
+
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-canvas px-3 py-1 text-[11px] font-semibold text-ink">
+                <Briefcase className="h-3.5 w-3.5 text-[#5EA80A]" />
+                <span>Experience · {intern.duration}</span>
+              </span>
+              <span className="font-serif text-4xl leading-none text-ink/20" aria-hidden="true">
                 &ldquo;
               </span>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="relative z-10 mt-5 text-base font-medium leading-relaxed text-ink sm:text-[17px]">
+              {intern.description}
+            </p>
+
+            <div className="relative z-10 mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-ink/8 pt-5">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-subtle text-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-obsidian text-surface shadow-sm">
                   <Briefcase className="h-4 w-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-ink">{intern.role}</div>
-                  <div className="text-[11px] text-muted">
+                  <div className="text-sm font-semibold text-ink">{intern.role}</div>
+                  <div className="text-xs text-muted">
                     {intern.organization} · {intern.duration}
                   </div>
                 </div>
@@ -153,46 +226,77 @@ export default function ProcessSection() {
                 {intern.highlights.slice(0, 2).map((h) => (
                   <span
                     key={h}
-                    className="rounded-full bg-subtle px-2.5 py-0.5 text-[10px] font-medium text-ink/75"
+                    className="rounded-full border border-ink/10 bg-canvas px-3 py-1 text-[11px] font-medium text-ink/85"
                   >
                     {h}
                   </span>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.article>
 
-          <div className="pt-8 md:pl-10 md:pt-0">
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-sm leading-relaxed text-ink/85 sm:text-[15px]">
-                {hackathon.description}
-              </p>
-              <span className="font-serif text-3xl leading-none text-ink/25" aria-hidden="true">
+          {/* Card 2: Hackvyuha — 3rd Prize */}
+          <motion.article
+            onClick={() => setHighlightedExp('hackvyuha')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setHighlightedExp('hackvyuha');
+              }
+            }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            whileHover={{ y: -6, scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className={`group relative cursor-pointer overflow-hidden rounded-[24px] border p-7 shadow-card transition-all duration-300 sm:p-8 ${highlightedExp === 'hackvyuha'
+              ? 'border-[#8CE319] bg-gradient-to-br from-surface via-surface to-lime/20'
+              : 'border-ink/10 bg-surface hover:border-[#8CE319]/60'
+              }`}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-lime/25 blur-2xl transition-opacity duration-300 group-hover:bg-lime/45"
+            />
+
+            <div className="relative z-10 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full bg-obsidian px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-surface shadow-sm">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-80" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+                </span>
+                <span>3rd Prize · Hackathon</span>
+              </span>
+              <span className="font-serif text-4xl leading-none text-ink/20" aria-hidden="true">
                 &ldquo;
               </span>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="relative z-10 mt-5 text-base font-medium leading-relaxed text-ink sm:text-[17px]">
+              {hackathon.description}
+            </p>
+
+            <div className="relative z-10 mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-ink/8 pt-5">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime/35 text-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink shadow-sm">
                   <Award className="h-4 w-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-ink">{hackathon.organization}</div>
-                  <div className="text-[11px] text-muted">{hackathon.role}</div>
+                  <div className="text-sm font-semibold text-ink">{hackathon.organization}</div>
+                  <div className="text-xs text-muted">{hackathon.role}</div>
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime/30 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-ink">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#68C70A]" />
-                </span>
-                3rd Prize
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8CE319]/50 bg-lime/25 px-3 py-1 text-[11px] font-semibold text-ink">
+                <Cpu className="h-3 w-3 text-[#4EA005]" />
+                <span>MediaPipe &amp; TensorFlow</span>
               </span>
             </div>
-          </div>
-        </motion.div>
+          </motion.article>
+        </div>
       </div>
     </section>
   );

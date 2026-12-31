@@ -1,9 +1,13 @@
+import portraitCutout from '../assets/portrait-cutout.webp';
+
 export const PROFILE = {
   wordmark: 'Aaqil Udachankar',
   shortName: 'Aaqil',
   fullName: 'Aaqil Udachankar',
   heroTitle: 'UI/UX Designer',
-  badgeText: 'UI/UX Designer & Frontend Developer · India',
+  heroTitleSecondary: '& AI Full-Stack Developer',
+  heroSubRole: 'AI Full-Stack Developer',
+  badgeText: 'UI/UX Designer & AI Full-Stack Developer · India',
   roleLabel: 'INDEPENDENT DESIGNER & DEVELOPER',
   location: 'Based in India',
   availability: 'Available for new opportunities',
@@ -12,7 +16,7 @@ export const PROFILE = {
   heroSummary:
     'passionate about creating thoughtful digital experiences through design, clean code, and emerging AI technologies.',
   email: 'aaqil.udachankar@gmail.com',
-  portraitUrl: '/portrait-cutout.png',
+  portraitUrl: portraitCutout,
   socials: [
     {
       label: 'LinkedIn',

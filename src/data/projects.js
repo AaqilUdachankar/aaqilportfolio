@@ -1,3 +1,21 @@
+import zypherHero from '../assets/mockups/zypher-hero.webp';
+import zypherWidget from '../assets/mockups/zypher-widget.webp';
+import zypherWidgetCrop from '../assets/mockups/zypher-widget-crop.webp';
+import zypherDual from '../assets/mockups/zypher-dual.webp';
+import zypherSteps from '../assets/mockups/zypher-steps.webp';
+import plotwiseDesktop from '../assets/mockups/plotwise-desktop.webp';
+import plotwiseMobile from '../assets/mockups/plotwise-mobile.webp';
+import innovaxDesktop from '../assets/mockups/innovax.webp';
+import innovaxMobile from '../assets/mockups/innovax-mobile.webp';
+import velnovaxDesktop from '../assets/mockups/velnovax.webp';
+import velnovaxMobile from '../assets/mockups/velnovax-mobile.webp';
+import spyltDesktop from '../assets/mockups/spylt.webp';
+import spyltMobile from '../assets/mockups/spylt-mobile.webp';
+import mentoraDesktop from '../assets/mockups/mentora-desktop.webp';
+import mentoraMobile from '../assets/mockups/mentora-mobile.webp';
+import collabEditorDesktop from '../assets/mockups/collab-editor-desktop.webp';
+import collabEditorMobile from '../assets/mockups/collab-editor-mobile.webp';
+
 export const PROJECTS = [
   {
     id: 'zypher-ai',
@@ -7,14 +25,13 @@ export const PROJECTS = [
     tags: ['Voice AI', 'SaaS Product'],
     year: '2026',
     domainLabel: 'zypher-ai.app',
-    desktopImage: '/mockups/zypher-hero.jpg',
-    mobileImage: '/mockups/zypher-widget.jpg',
-    mobileCropCenter: true,
+    desktopImage: zypherHero,
+    mobileImage: zypherWidgetCrop,
     gallery: [
-      { src: '/mockups/zypher-hero.jpg', label: 'Landing & Builder Hero' },
-      { src: '/mockups/zypher-widget.jpg', label: 'Interactive Voice Widget' },
-      { src: '/mockups/zypher-dual.jpg', label: 'Theme & Assistant Preview' },
-      { src: '/mockups/zypher-steps.jpg', label: '4-Step Embed Onboarding' },
+      { src: zypherHero, label: 'Landing & Builder Hero' },
+      { src: zypherWidget, label: 'Interactive Voice Widget' },
+      { src: zypherDual, label: 'Theme & Assistant Preview' },
+      { src: zypherSteps, label: '4-Step Embed Onboarding' },
     ],
     description:
       'Voice AI for modern websites — a SaaS platform to create, customize, train, and embed an intelligent voice-enabled assistant that talks to visitors and helps them navigate sites instantly.',
@@ -42,8 +59,8 @@ export const PROJECTS = [
     tags: ['AI Full-Stack', 'MERN & Gemini'],
     year: '2025',
     domainLabel: 'plotwise-client.onrender.com',
-    desktopImage: '/mockups/plotwise-desktop.png',
-    mobileImage: '/mockups/plotwise-mobile.png',
+    desktopImage: plotwiseDesktop,
+    mobileImage: plotwiseMobile,
     description:
       'An AI-based real estate investment decision-support platform analyzing Indian infrastructure, connectivity, and growth signals across 10 cities and 29+ tracked areas.',
     technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API'],
@@ -70,8 +87,8 @@ export const PROJECTS = [
     tags: ['Hackathon', 'React & Motion'],
     year: '2025',
     domainLabel: 'innovax-hackathon.vercel.app',
-    desktopImage: '/mockups/innovax.png',
-    mobileImage: '/mockups/innovax-mobile.png',
+    desktopImage: innovaxDesktop,
+    mobileImage: innovaxMobile,
     description:
       'INNOVAX: Build. Innovate. Impact. An online developer-focused hackathon platform by Velnovax Technologies combining bold cobalt typography, 3D visual elements, and interactive countdowns.',
     technologies: ['React', 'Tailwind CSS', 'GSAP', 'JavaScript'],
@@ -98,8 +115,8 @@ export const PROJECTS = [
     tags: ['AI & Software', 'Corporate Web'],
     year: '2025',
     domainLabel: 'velnovax-website.vercel.app',
-    desktopImage: '/mockups/velnovax.png',
-    mobileImage: '/mockups/velnovax-mobile.png',
+    desktopImage: velnovaxDesktop,
+    mobileImage: velnovaxMobile,
     description:
       'Engineering intelligent digital solutions that drive growth — showcasing AI automation, software engineering, cloud & DevOps, and enterprise digital products.',
     technologies: ['React', 'Tailwind CSS', 'Motion', 'Responsive UI'],
@@ -126,8 +143,8 @@ export const PROJECTS = [
     tags: ['GSAP Scroll', 'Creative Dev'],
     year: '2025',
     domainLabel: 'chugspyltclone.vercel.app',
-    desktopImage: '/mockups/spylt.png',
-    mobileImage: '/mockups/spylt-mobile.png',
+    desktopImage: spyltDesktop,
+    mobileImage: spyltMobile,
     description:
       'An interactive creative frontend recreation of the SPYLT Milk brand experience, pairing rich cocoa-and-cream aesthetics with kinetic typography and scroll-driven storytelling.',
     technologies: ['React', 'GSAP', 'Tailwind CSS', 'ScrollTrigger'],
@@ -153,23 +170,25 @@ export const PROJECTS = [
     category: 'EdTech & Mentorship Platform',
     tags: ['Product Design', 'Web App'],
     year: '2025',
-    domainLabel: 'mentora-aqzh.vercel.app',
+    domainLabel: 'mentora-seven-puce.vercel.app',
+    desktopImage: mentoraDesktop,
+    mobileImage: mentoraMobile,
     description:
-      'A guided mentorship and learning web platform designed to connect learners with mentors, structured roadmaps, and interactive progress tracking.',
+      "India's leading verified 1-on-1 mentorship platform — connecting students with background-checked tutors across CBSE, ICSE, NEET, JEE, Coding, and 300+ subjects.",
     technologies: ['Next.js', 'React', 'Tailwind CSS', 'Full-Stack'],
     visualType: 'mentora',
-    liveUrl: 'https://mentora-aqzh.vercel.app/',
+    liveUrl: 'https://mentora-seven-puce.vercel.app/',
     githubUrl: null,
     caseStudy: {
       role: 'Product UI/UX & Frontend Engineering',
       overview:
-        'Built an intuitive mentorship workspace emphasizing calm clarity, mentor discovery, session scheduling, and learner milestone visibility.',
+        'Built a mentorship discovery and live 1-on-1 class platform featuring instant subject/city search, map view, verified tutor profiles, and structured learning flows.',
       highlights: [
-        'Clean dashboard layout organizing mentor matching, upcoming sessions, and goal milestones.',
-        'Accessible typography and distraction-free card hierarchy.',
-        'Deployed on Vercel with responsive multi-device layout support.',
+        'Instant search across 300+ subjects and city areas with popular quick-filter chips.',
+        'Live 1-on-1 mentorship showcase card with verified badges, ratings, and instant slot indicators.',
+        'Deployed live on Vercel with full desktop and mobile responsiveness.',
       ],
-      interactiveDemoNote: 'Live deployment hosted on Vercel (requires Vercel access if deployment protection is enabled).',
+      interactiveDemoNote: 'Live deployment available via Visit Live Site.',
     },
   },
   {
@@ -179,23 +198,25 @@ export const PROJECTS = [
     category: 'Full-Stack Platform',
     tags: ['Full-Stack', 'Socket.IO'],
     year: '2024',
-    domainLabel: 'collab-editor',
+    domainLabel: 'real-time-code-editor-beige.vercel.app',
+    desktopImage: collabEditorDesktop,
+    mobileImage: collabEditorMobile,
     description:
-      'A real-time collaborative coding environment that enables multiple users to edit and execute code together.',
+      'CollabIDE — a real-time collaborative coding environment with integrated terminal, workspace explorer, live collaborator sync, and multi-user code execution.',
     technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
     visualType: 'editor',
-    liveUrl: null,
+    liveUrl: 'https://real-time-code-editor-beige.vercel.app/',
     githubUrl: null,
     caseStudy: {
       role: 'Product Design & Full-Stack Engineering',
       overview:
-        'Built a synchronized workspace allowing distributed developers and interview pairs to co-author, run, and inspect code with minimal latency.',
+        'Built CollabIDE, a synchronized VS Code-style workspace allowing distributed developers and teams to create projects, co-author files, and execute code together in real time.',
       highlights: [
-        'Room-based Socket.IO state synchronization with live collaborator presence indicators.',
-        'Split workspace pairing distraction-free code editing with live execution output.',
-        'Persistent session snapshots stored in MongoDB via Express REST endpoints.',
+        'Room-based Socket.IO state synchronization with live active collaborator indicators.',
+        'Workspace file tree, integrated terminal, Run button, and command palette shortcuts.',
+        'Persistent project snapshots stored via Express and MongoDB.',
       ],
-      interactiveDemoNote: 'Multi-cursor workspace preview.',
+      interactiveDemoNote: 'Live deployment available via Visit Live Site.',
     },
   },
   {

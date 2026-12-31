@@ -10,7 +10,9 @@ export default function StudioPortrait({ variant = 'hero', className = '' }) {
         src={PROFILE.portraitUrl}
         alt={`${PROFILE.fullName} — UI/UX Designer & Frontend Developer`}
         onError={() => setImgFailed(true)}
-        className={`select-none object-contain object-bottom portrait-fade-mask grayscale ${variant === 'dark' ? 'brightness-110 contrast-105' : 'contrast-105'
+        className={`select-none object-contain object-bottom portrait-fade-mask grayscale ${variant === 'dark'
+            ? 'brightness-110 contrast-105'
+            : 'contrast-105 drop-shadow-[0_18px_34px_rgba(22,24,21,0.18)]'
           } ${className}`}
       />
     );
