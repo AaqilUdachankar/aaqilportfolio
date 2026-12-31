@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #F4F5F3;
+    color: #161815;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F4F5F3;
+    color: #161815;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button,
+    body.has-custom-cursor [role="button"] {
+      cursor: none;
+    }
+  }
+}
+
+/* Signature soft radial chartreuse/lime aura matching the inspo aesthetic */
+.lime-aura-hero {
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 56%, rgba(164, 240, 43, 0.72) 0%, rgba(184, 249, 77, 0.36) 45%, rgba(244, 245, 243, 0) 76%);
+}
+
+.lime-aura-soft {
+  background:
+    radial-gradient(ellipse 58% 48% at 50% 50%, rgba(164, 240, 43, 0.32) 0%, rgba(184, 249, 77, 0.14) 48%, rgba(244, 245, 243, 0) 78%);
+}
+
+.lime-aura-cta {
+  background:
+    radial-gradient(ellipse 92% 66% at 50% 50%, rgba(164, 240, 43, 0.85) 0%, rgba(184, 249, 77, 0.45) 48%, rgba(244, 245, 243, 0) 80%);
+}
+
+.lime-showcase-gradient {
+  background: linear-gradient(135deg, #B5F746 0%, #8CE319 52%, #A9F432 100%);
+}
+
+/* Portrait bottom soft fade mask */
+.portrait-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+}
+
+/* Continuous Motion Keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes aura-breathe {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 36s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 26s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right,
+.marquee-pause:hover .animate-marquee-fast {
+  animation-play-state: paused;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.8s ease-in-out infinite;
+}
+
+.animate-aura-breathe {
+  animation: aura-breathe 7s ease-in-out infinite;
+}
+
+/* Edge fade mask for marquees */
+.marquee-edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F5F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8CBC4;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7B7F78;
+}
+
+:focus-visible {
+  outline: 2px solid #8CE319;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #161815 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

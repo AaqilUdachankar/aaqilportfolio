@@ -1,0 +1,218 @@
+export const PROJECTS = [
+  {
+    id: 'plotwise-ai',
+    index: '01',
+    title: 'PlotWise AI',
+    category: 'AI-Powered Full-Stack',
+    tags: ['AI Full-Stack', 'MERN & Gemini'],
+    year: '2025',
+    domainLabel: 'plotwise-client.onrender.com',
+    desktopImage: '/mockups/plotwise-desktop.png',
+    mobileImage: '/mockups/plotwise-mobile.png',
+    description:
+      'An AI-based real estate investment decision-support platform analyzing Indian infrastructure, connectivity, and growth signals across 10 cities and 29+ tracked areas.',
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API'],
+    visualType: 'plotwise',
+    liveUrl: 'https://plotwise-client.onrender.com/',
+    githubUrl: null,
+    caseStudy: {
+      role: 'UI/UX Design & Full-Stack Architecture',
+      overview:
+        'PlotWise AI transforms fragmented property and municipal data into structured, conversational spatial intelligence for buyers and analysts.',
+      highlights: [
+        'Tracks 10 Indian cities and 29+ areas with transparent, source-linked infrastructure signals.',
+        'Gemini API synthesis layer turning raw regional attributes into concise investment briefs.',
+        'Responsive desktop & mobile experience designed for calm, legible decision support.',
+      ],
+      interactiveDemoNote: 'Live deployment hosted on Render — click Visit Live Site to explore.',
+    },
+  },
+  {
+    id: 'innovax',
+    index: '02',
+    title: 'INNOVAX Hackathon',
+    category: 'Creative Web Design',
+    tags: ['Hackathon', 'React & Motion'],
+    year: '2025',
+    domainLabel: 'innovax-hackathon.vercel.app',
+    desktopImage: '/mockups/innovax.png',
+    mobileImage: '/mockups/innovax-mobile.png',
+    description:
+      'INNOVAX: Build. Innovate. Impact. An online developer-focused hackathon platform by Velnovax Technologies combining bold cobalt typography, 3D visual elements, and interactive countdowns.',
+    technologies: ['React', 'Tailwind CSS', 'GSAP', 'JavaScript'],
+    visualType: 'innovax',
+    liveUrl: 'https://innovax-hackathon.vercel.app/',
+    githubUrl: null,
+    caseStudy: {
+      role: 'UI/UX Design & Frontend Development',
+      overview:
+        'Designed and built the official web experience for INNOVAX, an online hackathon by Velnovax Technologies centered on rapid prototyping, clear registration flows, and high-contrast visual energy.',
+      highlights: [
+        'Cobalt blue (#0A2BD8) and electric azure (#217CFF) identity paired with violet highlights (#954BFC).',
+        'Structured tracks, timeline, and participant onboarding tailored for desktop and mobile builders.',
+        'Smooth scroll choreography and crisp typographic hierarchy.',
+      ],
+      interactiveDemoNote: 'Live deployment available via Visit Live Site.',
+    },
+  },
+  {
+    id: 'velnovax',
+    index: '03',
+    title: 'Velnovax Technologies',
+    category: 'Agency & AI Engineering',
+    tags: ['AI & Software', 'Corporate Web'],
+    year: '2025',
+    domainLabel: 'velnovax-website.vercel.app',
+    desktopImage: '/mockups/velnovax.png',
+    mobileImage: '/mockups/velnovax-mobile.png',
+    description:
+      'Engineering intelligent digital solutions that drive growth — showcasing AI automation, software engineering, cloud & DevOps, and enterprise digital products.',
+    technologies: ['React', 'Tailwind CSS', 'Motion', 'Responsive UI'],
+    visualType: 'velnovax',
+    liveUrl: 'https://velnovax-website.vercel.app/',
+    githubUrl: null,
+    caseStudy: {
+      role: 'UI/UX Design & Frontend Architecture',
+      overview:
+        'Crafted a clean, trust-focused engineering studio platform highlighting Velnovax Technologies’ capabilities across AI automation, enterprise platforms, and cloud infrastructure.',
+      highlights: [
+        'Crisp off-white (#F5F7FB) canvas paired with royal blue (#1457E8) and deep navy (#101A30) typography.',
+        'Structured service pillars covering AI solutions, software engineering, cloud & DevOps, and digital products.',
+        'Clear consultation & partnership pathways across desktop and mobile viewports.',
+      ],
+      interactiveDemoNote: 'Live deployment available via Visit Live Site.',
+    },
+  },
+  {
+    id: 'spylt-milk',
+    index: '04',
+    title: 'SPYLT Milk Experience',
+    category: 'Creative Motion & Brand Clone',
+    tags: ['GSAP Scroll', 'Creative Dev'],
+    year: '2025',
+    domainLabel: 'chugspyltclone.vercel.app',
+    desktopImage: '/mockups/spylt.png',
+    mobileImage: '/mockups/spylt-mobile.png',
+    description:
+      'An interactive creative frontend recreation of the SPYLT Milk brand experience, pairing rich cocoa-and-cream aesthetics with kinetic typography and scroll-driven storytelling.',
+    technologies: ['React', 'GSAP', 'Tailwind CSS', 'ScrollTrigger'],
+    visualType: 'spylt',
+    liveUrl: 'https://chugspyltclone.vercel.app/',
+    githubUrl: null,
+    caseStudy: {
+      role: 'Motion Frontend & Interaction Craft',
+      overview:
+        'Recreated a high-energy beverage brand showcase focused on tactile product presentation, warm cream (#FAEADE) and deep cocoa (#7F3B2D) contrast, and fluid scroll pacing.',
+      highlights: [
+        'Expressive display typography and rich cocoa/caramel palette (#FAEADE, #7F3B2D, #A26833).',
+        'Scroll-synchronized reveals and responsive section transitions across desktop and mobile.',
+        'Tuned transform/opacity animations for smooth playback.',
+      ],
+      interactiveDemoNote: 'Live deployment available via Visit Live Site.',
+    },
+  },
+  {
+    id: 'mentora',
+    index: '05',
+    title: 'Mentora',
+    category: 'EdTech & Mentorship Platform',
+    tags: ['Product Design', 'Web App'],
+    year: '2025',
+    domainLabel: 'mentora-aqzh.vercel.app',
+    description:
+      'A guided mentorship and learning web platform designed to connect learners with mentors, structured roadmaps, and interactive progress tracking.',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Full-Stack'],
+    visualType: 'mentora',
+    liveUrl: 'https://mentora-aqzh.vercel.app/',
+    githubUrl: null,
+    caseStudy: {
+      role: 'Product UI/UX & Frontend Engineering',
+      overview:
+        'Built an intuitive mentorship workspace emphasizing calm clarity, mentor discovery, session scheduling, and learner milestone visibility.',
+      highlights: [
+        'Clean dashboard layout organizing mentor matching, upcoming sessions, and goal milestones.',
+        'Accessible typography and distraction-free card hierarchy.',
+        'Deployed on Vercel with responsive multi-device layout support.',
+      ],
+      interactiveDemoNote: 'Live deployment hosted on Vercel (requires Vercel access if deployment protection is enabled).',
+    },
+  },
+  {
+    id: 'collaborative-code-editor',
+    index: '06',
+    title: 'Collaborative Code Editor',
+    category: 'Full-Stack Platform',
+    tags: ['Full-Stack', 'Socket.IO'],
+    year: '2024',
+    domainLabel: 'collab-editor',
+    description:
+      'A real-time collaborative coding environment that enables multiple users to edit and execute code together.',
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
+    visualType: 'editor',
+    liveUrl: null,
+    githubUrl: null,
+    caseStudy: {
+      role: 'Product Design & Full-Stack Engineering',
+      overview:
+        'Built a synchronized workspace allowing distributed developers and interview pairs to co-author, run, and inspect code with minimal latency.',
+      highlights: [
+        'Room-based Socket.IO state synchronization with live collaborator presence indicators.',
+        'Split workspace pairing distraction-free code editing with live execution output.',
+        'Persistent session snapshots stored in MongoDB via Express REST endpoints.',
+      ],
+      interactiveDemoNote: 'Multi-cursor workspace preview.',
+    },
+  },
+  {
+    id: 'pinterest-affiliate-automation',
+    index: '07',
+    title: 'Pinterest Affiliate Automation',
+    category: 'AI Automation SaaS',
+    tags: ['SaaS Concept', 'AI Automation'],
+    year: '2025',
+    domainLabel: 'automation-saas',
+    description:
+      'An automation-focused SaaS concept designed to simplify affiliate product discovery, Pinterest content generation, and pin scheduling.',
+    technologies: ['MERN Stack', 'AI APIs', 'Automation'],
+    visualType: 'automation',
+    liveUrl: null,
+    githubUrl: null,
+    caseStudy: {
+      role: 'Product Concept, UX Flow & System Design',
+      overview:
+        'An end-to-end editorial automation pipeline connecting product curation, AI copy/visual drafting, and timed board publishing.',
+      highlights: [
+        'Three-stage pipeline: product discovery, AI-assisted pin copy generation, and queue scheduling.',
+        'Modular MERN dashboard architecture designed for batch content review.',
+        'Calm workflow clarity over cluttered analytics.',
+      ],
+      interactiveDemoNote: '3-stage workflow preview.',
+    },
+  },
+  {
+    id: 'custom-qr-generator',
+    index: '08',
+    title: 'Custom QR Code Generator',
+    category: 'UI/UX & Frontend Tool',
+    tags: ['UI/UX Design', 'React App'],
+    year: '2024',
+    domainLabel: 'qr-studio',
+    description:
+      'A simple and intuitive tool for generating customized QR codes through a clean and accessible interface.',
+    technologies: ['React', 'JavaScript', 'CSS'],
+    visualType: 'qrcode',
+    liveUrl: null,
+    githubUrl: null,
+    caseStudy: {
+      role: 'UI/UX Design & Frontend Implementation',
+      overview:
+        'A focused utility crafted around instant feedback, accessible color contrast checks, and crisp vector-ready output.',
+      highlights: [
+        'Real-time matrix preview with instant foreground/background palette customization.',
+        'Zero-clutter single-screen layout designed for fast, effortless generation.',
+        'Accessible keyboard controls and contrast-safe defaults.',
+      ],
+      interactiveDemoNote: 'Live interactive QR pattern preview available inside the card & modal.',
+    },
+  },
+];
