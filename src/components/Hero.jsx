@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Award } from 'lucide-react';
 import { PROFILE } from '../data/profile';
@@ -39,9 +39,25 @@ const ROLE_CHIPS = [
   'Gen AI Builder',
 ];
 
+function getLayoutOffset(el, ancestor) {
+  let left = 0;
+  let top = 0;
+  let node = el;
+  while (node && node !== ancestor) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+    node = node.offsetParent;
+  }
+  return { left, top };
+}
+
 export default function Hero({ ready }) {
   const heroRef = useRef(null);
+  const heroInnerRef = useRef(null);
+  const headlineTextRef = useRef(null);
+  const portraitBoxRef = useRef(null);
   const [activeRole, setActiveRole] = useState(0);
+  const [overlayPos, setOverlayPos] = useState(null);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -50,7 +66,38 @@ export default function Hero({ ready }) {
 
   const headlineY = useTransform(scrollYProgress, [0, 1], [0, 75]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, -35]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const overlayDiffY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+
+  useLayoutEffect(() => {
+    const updateOverlayPosition = () => {
+      const inner = heroInnerRef.current;
+      const textEl = headlineTextRef.current;
+      const boxEl = portraitBoxRef.current;
+      if (!inner || !textEl || !boxEl) return;
+
+      const textPos = getLayoutOffset(textEl, inner);
+      const boxPos = getLayoutOffset(boxEl, inner);
+
+      setOverlayPos({
+        left: textPos.left - boxPos.left,
+        top: textPos.top - boxPos.top,
+        width: textEl.offsetWidth,
+      });
+    };
+
+    updateOverlayPosition();
+    const ro = new ResizeObserver(updateOverlayPosition);
+    if (heroInnerRef.current) ro.observe(heroInnerRef.current);
+    if (headlineTextRef.current) ro.observe(headlineTextRef.current);
+    if (portraitBoxRef.current) ro.observe(portraitBoxRef.current);
+    document.fonts?.ready?.then(updateOverlayPosition);
+    window.addEventListener('resize', updateOverlayPosition);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateOverlayPosition);
+    };
+  }, []);
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -69,7 +116,7 @@ export default function Hero({ ready }) {
         className="lime-aura-hero animate-aura-breathe pointer-events-none absolute inset-x-0 top-14 h-[580px] w-full sm:top-16 sm:h-[680px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+      <div ref={heroInnerRef} className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         {/* Top Centered Laurel Badge */}
         <div className="flex justify-center">
           <RevealLine immediate ready={ready} delay={0.04}>
@@ -95,7 +142,10 @@ export default function Hero({ ready }) {
             />
           </h1>
 
-          <div className="pointer-events-none relative z-10 -mt-1 select-none font-serif italic tracking-tight text-ink">
+          <div
+            ref={headlineTextRef}
+            className="pointer-events-none relative z-10 -mt-1 select-none font-serif italic tracking-tight text-ink"
+          >
             <RevealLine immediate ready={ready} delay={0.1}>
               <span className="block text-[clamp(3.35rem,9.4vw,8.2rem)] leading-[0.86]">
                 {PROFILE.heroTitle}
@@ -171,16 +221,58 @@ export default function Hero({ ready }) {
             </div>
           </motion.div>
 
-          {/* Center Giant Portrait (6 cols wide!) rising in front of UI/UX Designer */}
+          {/* Center Giant Portrait (6 cols wide!) rising with masked white overlap text in front */}
           <motion.div
-            style={{ y: portraitY, scale: portraitScale }}
-            initial={{ opacity: 0, scale: 0.94, y: 22 }}
-            animate={ready ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.94, y: 22 }}
+            style={{ y: portraitY }}
+            initial={{ opacity: 0, y: 22 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 0.72, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 flex justify-center lg:order-2 lg:col-span-6"
           >
-            <div className="relative h-[380px] w-[400px] sm:h-[460px] sm:w-[490px] lg:h-[520px] lg:w-[555px]">
-              <StudioPortrait variant="hero" className="h-full w-full" />
+            <div
+              ref={portraitBoxRef}
+              className="relative h-[380px] w-[400px] sm:h-[460px] sm:w-[490px] lg:h-[520px] lg:w-[555px]"
+            >
+              <StudioPortrait variant="hero" className="relative z-10 h-full w-full" />
+
+              {/* White text copy masked strictly to the portrait silhouette so ONLY overlapping pixels appear white in front */}
+              {overlayPos && PROFILE.portraitUrl && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
+                  style={{
+                    WebkitMaskImage: `url("${PROFILE.portraitUrl}")`,
+                    maskImage: `url("${PROFILE.portraitUrl}")`,
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskPosition: 'bottom center',
+                    maskPosition: 'bottom center',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                  }}
+                >
+                  <motion.div
+                    style={{
+                      left: overlayPos.left,
+                      top: overlayPos.top,
+                      width: overlayPos.width,
+                      y: overlayDiffY,
+                    }}
+                    className="absolute select-none text-center font-serif italic tracking-tight text-white"
+                  >
+                    <RevealLine immediate ready={ready} delay={0.1}>
+                      <span className="block text-[clamp(3.35rem,9.4vw,8.2rem)] leading-[0.86]">
+                        {PROFILE.heroTitle}
+                      </span>
+                    </RevealLine>
+                    <RevealLine immediate ready={ready} delay={0.16}>
+                      <span className="mt-1.5 block text-[clamp(1.55rem,4.35vw,3.8rem)] leading-[1.02] text-white">
+                        {PROFILE.heroTitleSecondary}
+                      </span>
+                    </RevealLine>
+                  </motion.div>
+                </div>
+              )}
             </div>
           </motion.div>
 
