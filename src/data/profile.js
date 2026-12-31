@@ -12,7 +12,7 @@ export const PROFILE = {
   heroSummary:
     'passionate about creating thoughtful digital experiences through design, clean code, and emerging AI technologies.',
   email: 'aaqil.udachankar@gmail.com',
-  portraitUrl: '/portrait-cutout.webp',
+  portraitUrl: '/portrait-cutout.png',
   socials: [
     {
       label: 'LinkedIn',

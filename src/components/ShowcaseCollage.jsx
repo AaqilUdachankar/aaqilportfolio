@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 
-function ScrollingDesktopTile({ project, onSelectProject }) {
+function ScrollingDesktopTile({ project, imageOverride, onSelectProject }) {
+  const src = imageOverride || project.desktopImage;
   return (
     <div className="group relative w-[290px] shrink-0 overflow-hidden rounded-[16px] border border-black/10 bg-[#1B1D1A] p-1.5 shadow-card transition-transform duration-300 hover:-translate-y-1 sm:w-[340px]">
       <div
@@ -32,7 +33,7 @@ function ScrollingDesktopTile({ project, onSelectProject }) {
         </div>
         <div className="h-[168px] w-full overflow-hidden sm:h-[190px]">
           <img
-            src={project.desktopImage}
+            src={src}
             alt={`${project.title} desktop screenshot`}
             loading="lazy"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
@@ -81,7 +82,9 @@ function ScrollingMobileTile({ project, onSelectProject }) {
             src={project.mobileImage}
             alt={`${project.title} mobile screenshot`}
             loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
+            className={`h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105 ${
+              project.mobileCropCenter ? 'object-center scale-110' : 'object-top'
+            }`}
           />
         </div>
       </div>
@@ -103,21 +106,27 @@ function ScrollingMobileTile({ project, onSelectProject }) {
 }
 
 export default function ShowcaseCollage({ onSelectProject }) {
-  const liveProjects = PROJECTS.filter((p) => p.desktopImage && p.mobileImage);
+  const zypher = PROJECTS[0];
+  const plotwise = PROJECTS[1];
+  const innovax = PROJECTS[2];
+  const velnovax = PROJECTS[3];
+  const spylt = PROJECTS[4];
 
-  // Build interleaved Desktop + Mobile sequence for both rows
   const rowOneItems = [
-    { kind: 'desktop', project: liveProjects[0] }, // PlotWise desktop
-    { kind: 'mobile', project: liveProjects[1] },  // INNOVAX mobile
-    { kind: 'desktop', project: liveProjects[2] }, // Velnovax desktop
-    { kind: 'mobile', project: liveProjects[3] },  // SPYLT mobile
+    { kind: 'desktop', project: zypher, imageOverride: '/mockups/zypher-hero.jpg' },
+    { kind: 'mobile', project: innovax },
+    { kind: 'desktop', project: plotwise },
+    { kind: 'mobile', project: spylt },
+    { kind: 'desktop', project: zypher, imageOverride: '/mockups/zypher-dual.jpg' },
   ].filter((item) => item.project);
 
   const rowTwoItems = [
-    { kind: 'mobile', project: liveProjects[0] },  // PlotWise mobile
-    { kind: 'desktop', project: liveProjects[1] }, // INNOVAX desktop
-    { kind: 'mobile', project: liveProjects[2] },  // Velnovax mobile
-    { kind: 'desktop', project: liveProjects[3] }, // SPYLT desktop
+    { kind: 'mobile', project: zypher },
+    { kind: 'desktop', project: velnovax },
+    { kind: 'mobile', project: plotwise },
+    { kind: 'desktop', project: innovax },
+    { kind: 'mobile', project: velnovax },
+    { kind: 'desktop', project: spylt },
   ].filter((item) => item.project);
 
   const renderTrack = (items, keyPrefix) =>
@@ -126,6 +135,7 @@ export default function ShowcaseCollage({ onSelectProject }) {
         <ScrollingDesktopTile
           key={`${keyPrefix}-d-${item.project.id}-${idx}`}
           project={item.project}
+          imageOverride={item.imageOverride}
           onSelectProject={onSelectProject}
         />
       ) : (
@@ -147,21 +157,18 @@ export default function ShowcaseCollage({ onSelectProject }) {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="marquee-pause lime-showcase-gradient relative overflow-hidden rounded-[26px] py-5 shadow-card sm:rounded-[32px] sm:py-7"
         >
-          {/* Row 1: Scrolling Left (Desktop + Mobile mixed views) */}
           <div className="marquee-edge-fade overflow-hidden">
             <div className="animate-marquee-left items-center gap-4 px-2">
               {renderTrack(rowOneItems, 'r1')}
             </div>
           </div>
 
-          {/* Row 2: Scrolling Right (Opposite direction Desktop + Mobile views) */}
           <div className="marquee-edge-fade mt-4 overflow-hidden sm:mt-5">
             <div className="animate-marquee-right items-center gap-4 px-2">
               {renderTrack(rowTwoItems, 'r2')}
             </div>
           </div>
 
-          {/* Centered Floating Circular Stamp */}
           <motion.a
             href="#projects"
             onClick={(e) => {

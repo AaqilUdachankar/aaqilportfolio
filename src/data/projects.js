@@ -1,7 +1,42 @@
 export const PROJECTS = [
   {
-    id: 'plotwise-ai',
+    id: 'zypher-ai',
     index: '01',
+    title: 'Zypher AI',
+    category: 'AI Voice SaaS Platform',
+    tags: ['Voice AI', 'SaaS Product'],
+    year: '2026',
+    domainLabel: 'zypher-ai.app',
+    desktopImage: '/mockups/zypher-hero.jpg',
+    mobileImage: '/mockups/zypher-widget.jpg',
+    mobileCropCenter: true,
+    gallery: [
+      { src: '/mockups/zypher-hero.jpg', label: 'Landing & Builder Hero' },
+      { src: '/mockups/zypher-widget.jpg', label: 'Interactive Voice Widget' },
+      { src: '/mockups/zypher-dual.jpg', label: 'Theme & Assistant Preview' },
+      { src: '/mockups/zypher-steps.jpg', label: '4-Step Embed Onboarding' },
+    ],
+    description:
+      'Voice AI for modern websites — a SaaS platform to create, customize, train, and embed an intelligent voice-enabled assistant that talks to visitors and helps them navigate sites instantly.',
+    technologies: ['React', 'Voice AI', 'Tailwind CSS', 'Node.js', 'Embed Script'],
+    visualType: 'zypher',
+    liveUrl: null,
+    githubUrl: null,
+    caseStudy: {
+      role: 'Product Design & Full-Stack Development',
+      overview:
+        'Designed and engineered Zypher AI to let any website owner build, theme, train, and embed a conversational voice assistant with a single script tag in four guided steps.',
+      highlights: [
+        'Customizable dark/light voice assistant widget with real-time listening waveform and theme presets.',
+        'Simple 4-step builder workflow: Sign Up, Customize assistant, Train on business details, and Embed anywhere.',
+        'Clean emerald-lime editorial aesthetic with live interactive assistant preview.',
+      ],
+      interactiveDemoNote: 'Swipe or click through the 4 captured Zypher AI product screens above.',
+    },
+  },
+  {
+    id: 'plotwise-ai',
+    index: '02',
     title: 'PlotWise AI',
     category: 'AI-Powered Full-Stack',
     tags: ['AI Full-Stack', 'MERN & Gemini'],
@@ -29,7 +64,7 @@ export const PROJECTS = [
   },
   {
     id: 'innovax',
-    index: '02',
+    index: '03',
     title: 'INNOVAX Hackathon',
     category: 'Creative Web Design',
     tags: ['Hackathon', 'React & Motion'],
@@ -57,7 +92,7 @@ export const PROJECTS = [
   },
   {
     id: 'velnovax',
-    index: '03',
+    index: '04',
     title: 'Velnovax Technologies',
     category: 'Agency & AI Engineering',
     tags: ['AI & Software', 'Corporate Web'],
@@ -85,7 +120,7 @@ export const PROJECTS = [
   },
   {
     id: 'spylt-milk',
-    index: '04',
+    index: '05',
     title: 'SPYLT Milk Experience',
     category: 'Creative Motion & Brand Clone',
     tags: ['GSAP Scroll', 'Creative Dev'],
@@ -113,7 +148,7 @@ export const PROJECTS = [
   },
   {
     id: 'mentora',
-    index: '05',
+    index: '06',
     title: 'Mentora',
     category: 'EdTech & Mentorship Platform',
     tags: ['Product Design', 'Web App'],
@@ -139,7 +174,7 @@ export const PROJECTS = [
   },
   {
     id: 'collaborative-code-editor',
-    index: '06',
+    index: '07',
     title: 'Collaborative Code Editor',
     category: 'Full-Stack Platform',
     tags: ['Full-Stack', 'Socket.IO'],
@@ -165,7 +200,7 @@ export const PROJECTS = [
   },
   {
     id: 'pinterest-affiliate-automation',
-    index: '07',
+    index: '08',
     title: 'Pinterest Affiliate Automation',
     category: 'AI Automation SaaS',
     tags: ['SaaS Concept', 'AI Automation'],
@@ -191,7 +226,7 @@ export const PROJECTS = [
   },
   {
     id: 'custom-qr-generator',
-    index: '08',
+    index: '09',
     title: 'Custom QR Code Generator',
     category: 'UI/UX & Frontend Tool',
     tags: ['UI/UX Design', 'React App'],

@@ -49,6 +49,30 @@ export default function Contact() {
       />
 
       <div className="relative z-10 mx-auto max-w-[920px] px-5 text-center sm:px-8">
+        {/* Clear User Portrait Medallion in Contact Section */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, y: 12 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-5 flex justify-center"
+        >
+          <div className="relative inline-flex items-center gap-3 rounded-full border border-ink/10 bg-surface/90 py-1.5 pl-1.5 pr-4 shadow-soft backdrop-blur-sm">
+            <img
+              src="/portrait-cutout.png"
+              alt={PROFILE.fullName}
+              className="h-11 w-11 rounded-full bg-subtle object-cover object-top"
+            />
+            <div className="text-left">
+              <div className="text-xs font-semibold text-ink">{PROFILE.fullName}</div>
+              <div className="flex items-center gap-1.5 text-[10px] font-medium text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#68C70A]" aria-hidden="true" />
+                <span>{PROFILE.availability}</span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         <h2 className="text-[clamp(2.25rem,6vw,4.5rem)] font-medium leading-[1.06] tracking-editorial text-ink">
           <SplitWords text="Let's Make It Happen" stagger={0.06} />
         </h2>

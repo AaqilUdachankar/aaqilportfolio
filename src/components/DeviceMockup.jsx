@@ -3,6 +3,7 @@ import { Globe } from 'lucide-react';
 export function DesktopMonitorMockup({
   desktopImage,
   mobileImage,
+  mobileCropCenter = false,
   domain,
   title,
 }) {
@@ -65,7 +66,9 @@ export function DesktopMonitorMockup({
               src={mobileImage}
               alt={`${title} mobile preview`}
               loading="lazy"
-              className="h-full w-full object-cover object-top"
+              className={`h-full w-full object-cover ${
+                mobileCropCenter ? 'object-center scale-110' : 'object-top'
+              }`}
             />
           </div>
         </div>

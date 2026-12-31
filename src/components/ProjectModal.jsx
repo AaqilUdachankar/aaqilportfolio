@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Github, X } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 
 export default function ProjectModal({ project, onClose }) {
+  const [galleryIdx, setGalleryIdx] = useState(0);
+
   useEffect(() => {
+    setGalleryIdx(0);
     if (!project) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -16,6 +19,8 @@ export default function ProjectModal({ project, onClose }) {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [project, onClose]);
+
+  const activeGallery = project?.gallery?.[galleryIdx];
 
   return (
     <AnimatePresence>
@@ -87,9 +92,37 @@ export default function ProjectModal({ project, onClose }) {
               </div>
 
               <div className="overflow-hidden rounded-[18px] border border-ink/10 bg-surface p-2">
-                <div className="h-[280px] overflow-hidden rounded-[14px] sm:h-[380px]">
-                  <ProjectVisual type={project.visualType} interactive />
-                </div>
+                {activeGallery ? (
+                  <div>
+                    <div className="h-[280px] overflow-hidden rounded-[14px] bg-white sm:h-[400px]">
+                      <img
+                        src={activeGallery.src}
+                        alt={`${project.title} — ${activeGallery.label}`}
+                        className="h-full w-full object-contain bg-[#F7F9F6]"
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 p-2 pt-3">
+                      {project.gallery.map((item, idx) => (
+                        <button
+                          key={item.src}
+                          type="button"
+                          onClick={() => setGalleryIdx(idx)}
+                          className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
+                            idx === galleryIdx
+                              ? 'bg-obsidian text-surface'
+                              : 'border border-ink/12 bg-canvas text-ink hover:border-ink/35'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="h-[280px] overflow-hidden rounded-[14px] sm:h-[380px]">
+                    <ProjectVisual type={project.visualType} interactive />
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 gap-8 border-t border-ink/10 pt-6 md:grid-cols-12">

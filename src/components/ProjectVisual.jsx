@@ -37,6 +37,7 @@ export default function ProjectVisual({ type, compact = false }) {
       <DesktopMonitorMockup
         desktopImage={project.desktopImage}
         mobileImage={project.mobileImage}
+        mobileCropCenter={project.mobileCropCenter}
         domain={project.domainLabel}
         title={project.title}
         compact={compact}
