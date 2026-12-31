@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Award, Briefcase, Cpu } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/experience';
@@ -11,7 +11,7 @@ const PROCESS_STEPS = [
     description:
       'Understanding user goals, product flows, and technical constraints through research and clear wireframing.',
     rotateDeg: -4,
-    offsetClass: 'md:mt-12 md:-mr-4 md:z-10',
+    offsetClass: 'md:mt-10 md:z-10 lg:mt-12 lg:-mr-4',
   },
   {
     num: '02',
@@ -27,7 +27,7 @@ const PROCESS_STEPS = [
     description:
       'Integrating full-stack APIs and Gen AI workflows, refining accessibility, and shipping polished web products.',
     rotateDeg: 4,
-    offsetClass: 'md:mt-14 md:-ml-4 md:z-10',
+    offsetClass: 'md:mt-12 md:z-10 lg:mt-14 lg:-ml-4',
   },
 ];
 
@@ -35,6 +35,29 @@ export default function ProcessSection() {
   const sectionRef = useRef(null);
   const [activeStep, setActiveStep] = useState('02');
   const [highlightedExp, setHighlightedExp] = useState('hackvyuha');
+  const [isMdUp, setIsMdUp] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
+  );
+  const [isLgUp, setIsLgUp] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mqMd = window.matchMedia('(min-width: 768px)');
+    const mqLg = window.matchMedia('(min-width: 1024px)');
+    const sync = () => {
+      setIsMdUp(mqMd.matches);
+      setIsLgUp(mqLg.matches);
+    };
+    sync();
+    mqMd.addEventListener('change', sync);
+    mqLg.addEventListener('change', sync);
+    return () => {
+      mqMd.removeEventListener('change', sync);
+      mqLg.removeEventListener('change', sync);
+    };
+  }, []);
+
   const intern = EXPERIENCE_ITEMS[0];
   const hackathon = EXPERIENCE_ITEMS[1];
 
@@ -42,15 +65,21 @@ export default function ProcessSection() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const cardsY = useTransform(scrollYProgress, [0, 1], [32, -32]);
-  const card0OffsetY = useTransform(scrollYProgress, [0, 1], [24, -22]);
-  const card0Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-8, -4, -1]);
-  const card1OffsetY = useTransform(scrollYProgress, [0, 1], [18, -14]);
-  const card1Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 1.02, 0.97]);
-  const card2OffsetY = useTransform(scrollYProgress, [0, 1], [-18, 26]);
-  const card2Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [8, 4, 1]);
-  const expLeftY = useTransform(scrollYProgress, [0, 1], [22, -22]);
-  const expRightY = useTransform(scrollYProgress, [0, 1], [34, -14]);
+  const cardsY = useTransform(scrollYProgress, [0, 1], isMdUp ? [28, -28] : [14, -14]);
+  const card0OffsetY = useTransform(scrollYProgress, [0, 1], [20, -18]);
+  const card0Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-6, -3.5, -1]);
+  const card1OffsetY = useTransform(scrollYProgress, [0, 1], [14, -12]);
+  const card1Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.96, 1.02, 0.98]);
+  const card2OffsetY = useTransform(scrollYProgress, [0, 1], [-14, 22]);
+  const card2Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [6, 3.5, 1]);
+  const mobCardLeftX = useTransform(scrollYProgress, [0, 0.5, 1], [-10, 0, 8]);
+  const mobCardRightX = useTransform(scrollYProgress, [0, 0.5, 1], [10, 0, -8]);
+  const mobCardRotateA = useTransform(scrollYProgress, [0, 0.5, 1], [-3, -1.5, 0.5]);
+  const mobCardRotateB = useTransform(scrollYProgress, [0, 0.5, 1], [3, 1.5, -0.5]);
+  const expLeftY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const expRightY = useTransform(scrollYProgress, [0, 1], [26, -12]);
+  const expMobLeftX = useTransform(scrollYProgress, [0, 0.5, 1], [-12, 0, 6]);
+  const expMobRightX = useTransform(scrollYProgress, [0, 0.5, 1], [12, 0, -6]);
 
   return (
     <section
@@ -60,7 +89,7 @@ export default function ProcessSection() {
     >
       <div
         aria-hidden="true"
-        className="lime-aura-soft animate-aura-breathe pointer-events-none absolute inset-x-0 top-16 mx-auto h-[460px] max-w-[1200px]"
+        className="lime-aura-soft pointer-events-none absolute inset-x-0 top-16 mx-auto h-[460px] max-w-[1200px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
@@ -75,12 +104,12 @@ export default function ProcessSection() {
           </h2>
         </div>
 
-        {/* Crossed, Staggered, Interlocking 3-Card Layout matching Inspo 1:1 */}
+        {/* Crossed, Staggered, Interlocking 3-Card Layout on Desktop/Tablet, Connected Animated Cards on Mobile */}
         <motion.div
           style={{ y: cardsY }}
-          className="relative mx-auto mt-14 grid max-w-[980px] grid-cols-1 items-start gap-6 md:grid-cols-3 md:gap-0"
+          className="relative mx-auto mt-14 grid max-w-[980px] grid-cols-1 items-start gap-6 md:grid-cols-3 md:gap-4 lg:gap-0"
         >
-          {/* Hand-drawn Lime Loop Connectors floating above the crossed cards */}
+          {/* Hand-drawn Lime Loop Connectors floating above the crossed cards on Tablet & Desktop */}
           <svg
             aria-hidden="true"
             viewBox="0 0 980 280"
@@ -118,69 +147,113 @@ export default function ProcessSection() {
 
           {PROCESS_STEPS.map((step, idx) => {
             const isSelected = activeStep === step.num;
-            const parallaxStyle =
-              idx === 0
+            const parallaxStyle = isLgUp
+              ? idx === 0
                 ? { y: card0OffsetY, rotate: card0Rotate }
                 : idx === 1
                   ? { y: card1OffsetY, scale: card1Scale }
-                  : { y: card2OffsetY, rotate: card2Rotate };
+                  : { y: card2OffsetY, rotate: card2Rotate }
+              : isMdUp
+                ? undefined
+                : idx === 0
+                  ? { x: mobCardLeftX, rotate: mobCardRotateA }
+                  : idx === 1
+                    ? { x: mobCardRightX, scale: card1Scale }
+                    : { x: mobCardLeftX, rotate: mobCardRotateB };
+            const targetRotate = isMdUp ? step.rotateDeg : idx === 0 ? -1.5 : idx === 2 ? 1.5 : 0;
+            const mobileLayerClass = idx === 0 ? 'z-30' : idx === 1 ? 'z-20' : 'z-10';
             return (
-              <motion.div
-                key={step.num}
-                style={parallaxStyle}
-                className={`relative ${step.offsetClass}`}
-              >
-                <motion.article
-                  onClick={() => setActiveStep(step.num)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveStep(step.num);
-                    }
-                  }}
-                  initial={{ opacity: 0, y: 36, rotate: 0 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: step.rotateDeg }}
-                  viewport={{ once: true, amount: 'some' }}
-                  whileHover={{ y: -10, scale: 1.03, rotate: 0, zIndex: 40 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: idx * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`process-card relative flex min-h-[250px] cursor-pointer flex-col justify-between rounded-[22px] border bg-[#F6F7F4]/95 p-7 shadow-[0_20px_48px_-16px_rgba(22,24,21,0.13)] backdrop-blur-sm transition-colors sm:min-h-[280px] ${isSelected ? 'border-[#8CE319]' : 'border-white'
-                    }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <RevealLine delay={0.08 + idx * 0.08}>
-                      <span className="text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-                        {step.num}
-                      </span>
-                    </RevealLine>
-                    {isSelected && (
-                      <motion.span
-                        layoutId="process-active-dot"
-                        className="h-2.5 w-2.5 rounded-full bg-[#7BE314]"
-                      />
-                    )}
-                  </div>
+              <div key={step.num} className={`relative ${mobileLayerClass} ${step.offsetClass}`}>
+                <motion.div style={parallaxStyle}>
+                  <motion.article
+                    onClick={() => setActiveStep(step.num)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveStep(step.num);
+                      }
+                    }}
+                    initial={{ opacity: 0, y: 28, rotate: 0 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: targetRotate }}
+                    viewport={{ once: true, amount: 'some' }}
+                    whileHover={{ y: -8, scale: 1.02, rotate: 0, zIndex: 40 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`process-card relative flex min-h-[220px] cursor-pointer flex-col justify-between rounded-[22px] border bg-[#F6F7F4] p-6 shadow-[0_20px_48px_-16px_rgba(22,24,21,0.13)] transition-colors sm:min-h-[250px] md:p-5 lg:min-h-[280px] lg:p-7 ${isSelected ? 'border-[#8CE319]' : 'border-white'
+                      }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <RevealLine delay={0.08 + idx * 0.08}>
+                        <span className="text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+                          {step.num}
+                        </span>
+                      </RevealLine>
+                    </div>
 
-                  <div className="mt-14">
-                    <h3 className="text-xl font-medium tracking-tight text-ink sm:text-2xl">
-                      <RevealLine delay={0.12 + idx * 0.08}>{step.title}</RevealLine>
-                    </h3>
-                    <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
-                      <ScrollStaggerText
-                        text={step.description}
-                        justify="start"
-                        offset={['start 0.94', 'center 0.65']}
-                      />
-                    </p>
+                    <div className="mt-14">
+                      <h3 className="text-xl font-medium tracking-tight text-ink sm:text-2xl">
+                        <RevealLine delay={0.12 + idx * 0.08}>{step.title}</RevealLine>
+                      </h3>
+                      <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+                        <ScrollStaggerText
+                          text={step.description}
+                          justify="start"
+                          offset={['start 0.96', 'start 0.68']}
+                        />
+                      </p>
+                    </div>
+                  </motion.article>
+                </motion.div>
+
+                {/* Mobile-only animated hand-drawn lime loop connector bridging both card borders cleanly */}
+                {idx < PROCESS_STEPS.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -bottom-11 z-40 md:hidden ${idx === 0 ? 'right-6' : 'left-6'
+                      }`}
+                  >
+                    <svg viewBox="0 0 112 68" className="h-[68px] w-[112px] overflow-visible" fill="none">
+                      {idx === 0 ? (
+                        <>
+                          <motion.path
+                            d="M28 12 C78 10, 92 38, 48 56"
+                            stroke="#9AE824"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            whileInView={{ pathLength: 1, opacity: 1 }}
+                            viewport={{ once: true, amount: 'some' }}
+                            transition={{ duration: 0.9, delay: 0.15, ease: 'easeOut' }}
+                          />
+                          <circle cx="28" cy="12" r="4.5" fill="#9AE824" />
+                          <circle cx="48" cy="56" r="3.8" fill="#9AE824" />
+                        </>
+                      ) : (
+                        <>
+                          <motion.path
+                            d="M74 12 C30 14, 18 42, 46 36 C64 32, 42 18, 30 40 C22 52, 44 58, 60 56"
+                            stroke="#9AE824"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            whileInView={{ pathLength: 1, opacity: 1 }}
+                            viewport={{ once: true, amount: 'some' }}
+                            transition={{ duration: 1.0, delay: 0.15, ease: 'easeOut' }}
+                          />
+                          <circle cx="74" cy="12" r="4.5" fill="#9AE824" />
+                          <circle cx="60" cy="56" r="3.8" fill="#9AE824" />
+                        </>
+                      )}
+                    </svg>
                   </div>
-                </motion.article>
-              </motion.div>
+                )}
+              </div>
             );
           })}
         </motion.div>
@@ -201,7 +274,7 @@ export default function ProcessSection() {
                 setHighlightedExp('intern');
               }
             }}
-            style={{ y: expLeftY }}
+            style={isMdUp ? { y: expLeftY } : { x: expMobLeftX, scale: card1Scale }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -215,7 +288,7 @@ export default function ProcessSection() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-lime/20 blur-2xl transition-opacity duration-300 group-hover:bg-lime/35"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_8%,rgba(140,227,25,0.16),transparent_48%)]"
             />
 
             <div className="relative z-10 flex items-center justify-between gap-3">
@@ -232,7 +305,7 @@ export default function ProcessSection() {
               <ScrollStaggerText
                 text={intern.description}
                 justify="start"
-                offset={['start 0.94', 'center 0.65']}
+                offset={['start 0.96', 'start 0.70']}
               />
             </p>
 
@@ -273,7 +346,7 @@ export default function ProcessSection() {
                 setHighlightedExp('hackvyuha');
               }
             }}
-            style={{ y: expRightY }}
+            style={isMdUp ? { y: expRightY } : { x: expMobRightX, scale: card1Scale }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -287,7 +360,7 @@ export default function ProcessSection() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-lime/25 blur-2xl transition-opacity duration-300 group-hover:bg-lime/45"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_8%,rgba(140,227,25,0.2),transparent_48%)]"
             />
 
             <div className="relative z-10 flex items-center justify-between gap-3">
@@ -307,7 +380,7 @@ export default function ProcessSection() {
               <ScrollStaggerText
                 text={hackathon.description}
                 justify="start"
-                offset={['start 0.94', 'center 0.65']}
+                offset={['start 0.96', 'start 0.70']}
               />
             </p>
 

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Award } from 'lucide-react';
 import { PROFILE } from '../data/profile';
@@ -58,19 +58,28 @@ export default function Hero({ ready }) {
   const portraitBoxRef = useRef(null);
   const [activeRole, setActiveRole] = useState(0);
   const [overlayPos, setOverlayPos] = useState(null);
+  const [isLgUp, setIsLgUp] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsLgUp(e.matches);
+    setIsLgUp(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
 
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 82]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const overlayDiffY = useTransform(scrollYProgress, [0, 1], [0, 122]);
-  const sideLeftY = useTransform(scrollYProgress, [0, 1], [0, 44]);
-  const sideRightY = useTransform(scrollYProgress, [0, 1], [0, 26]);
-  const auraScale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
-  const auraY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 76] : [0, 36]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, -36] : [0, -18]);
+  const overlayDiffY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 112] : [0, 54]);
+  const sideLeftY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 36] : [0, -8]);
+  const sideRightY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 22] : [0, -10]);
 
   useLayoutEffect(() => {
     const updateOverlayPosition = () => {
@@ -114,11 +123,10 @@ export default function Hero({ ready }) {
       ref={heroRef}
       className="relative overflow-hidden bg-canvas pt-20 pb-2 text-ink sm:pt-24"
     >
-      {/* Full-bleed vibrant chartreuse/lime aura matching inspo with scroll scale & drift */}
-      <motion.div
+      {/* Full-bleed vibrant chartreuse/lime aura matching inspo (static GPU layer for lag-free scrolling) */}
+      <div
         aria-hidden="true"
-        style={{ scale: auraScale, y: auraY }}
-        className="lime-aura-hero animate-aura-breathe pointer-events-none absolute inset-x-0 top-14 h-[580px] w-full sm:top-16 sm:h-[680px]"
+        className="lime-aura-hero pointer-events-none absolute inset-x-0 top-14 h-[580px] w-full sm:top-16 sm:h-[680px]"
       />
 
       <div ref={heroInnerRef} className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
@@ -149,30 +157,30 @@ export default function Hero({ ready }) {
 
           <div
             ref={headlineTextRef}
-            className="pointer-events-none relative z-10 -mt-1 select-none font-serif italic tracking-tight text-ink"
+            className="pointer-events-none relative z-10 mt-1 select-none font-serif italic tracking-tight text-ink sm:mt-1.5 lg:mt-1"
           >
             <RevealLine immediate ready={ready} delay={0.1}>
-              <span className="block text-[clamp(3.35rem,9.4vw,8.2rem)] leading-[0.86]">
+              <span className="block text-[clamp(3.15rem,11.2vw,8.2rem)] leading-[0.9]">
                 {PROFILE.heroTitle}
               </span>
             </RevealLine>
             <RevealLine immediate ready={ready} delay={0.16}>
-              <span className="mt-1.5 block text-[clamp(1.55rem,4.35vw,3.8rem)] leading-[1.02] text-ink/90">
+              <span className="mt-1 block text-[clamp(1.42rem,5vw,3.8rem)] leading-[1.02] text-ink/90">
                 {PROFILE.heroTitleSecondary}
               </span>
             </RevealLine>
           </div>
         </motion.div>
 
-        {/* 3-6-3 Grid: Portrait sits at z-20 overlapping only ~20% into the lower headline for clean editorial depth */}
-        <div className="relative z-20 mt-2 grid grid-cols-1 items-center gap-6 lg:-mt-[72px] lg:grid-cols-12 lg:gap-4">
+        {/* 3-6-3 Grid: Big portrait overlaps ~20% into lower headline on mobile, tablet & desktop with white masked overlap */}
+        <div className="relative z-20 -mt-[42px] grid grid-cols-1 items-center gap-4 sm:-mt-[54px] lg:-mt-[72px] lg:grid-cols-12 lg:gap-4">
           {/* Left Side (3 cols) */}
           <motion.div
             style={{ y: sideLeftY }}
             initial={{ opacity: 0, x: -24 }}
             animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
             transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 flex flex-col items-center gap-6 text-center lg:order-1 lg:col-span-3 lg:items-start lg:text-left lg:pt-28"
+            className="order-2 flex flex-col items-center gap-4 text-center lg:order-1 lg:col-span-3 lg:items-start lg:gap-6 lg:pt-28 lg:text-left"
           >
             <motion.button
               type="button"
@@ -199,10 +207,10 @@ export default function Hero({ ready }) {
                     key={badge}
                     whileHover={{ y: -3, scale: 1.1 }}
                     className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface font-mono text-[9px] font-semibold ${i === 0
-                        ? 'bg-obsidian text-surface'
-                        : i === 1
-                          ? 'bg-lime text-ink'
-                          : 'bg-subtle text-ink'
+                      ? 'bg-obsidian text-surface'
+                      : i === 1
+                        ? 'bg-lime text-ink'
+                        : 'bg-subtle text-ink'
                       }`}
                   >
                     {badge}
@@ -237,11 +245,11 @@ export default function Hero({ ready }) {
           >
             <div
               ref={portraitBoxRef}
-              className="relative h-[380px] w-[400px] sm:h-[460px] sm:w-[490px] lg:h-[520px] lg:w-[555px]"
+              className="relative h-[355px] w-[360px] sm:h-[440px] sm:w-[465px] lg:h-[520px] lg:w-[555px]"
             >
               <StudioPortrait variant="hero" className="relative z-10 h-full w-full" />
 
-              {/* White text copy masked strictly to the portrait silhouette so ONLY overlapping pixels appear white in front */}
+              {/* White text copy masked strictly to the portrait silhouette on ALL viewports so ONLY overlapping pixels appear white in front */}
               {overlayPos && PROFILE.portraitUrl && (
                 <div
                   aria-hidden="true"
@@ -267,12 +275,12 @@ export default function Hero({ ready }) {
                     className="absolute select-none text-center font-serif italic tracking-tight text-white"
                   >
                     <RevealLine immediate ready={ready} delay={0.1}>
-                      <span className="block text-[clamp(3.35rem,9.4vw,8.2rem)] leading-[0.86]">
+                      <span className="block text-[clamp(3.15rem,11.2vw,8.2rem)] leading-[0.9]">
                         {PROFILE.heroTitle}
                       </span>
                     </RevealLine>
                     <RevealLine immediate ready={ready} delay={0.16}>
-                      <span className="mt-1.5 block text-[clamp(1.55rem,4.35vw,3.8rem)] leading-[1.02] text-white">
+                      <span className="mt-1 block text-[clamp(1.42rem,5vw,3.8rem)] leading-[1.02] text-white">
                         {PROFILE.heroTitleSecondary}
                       </span>
                     </RevealLine>
@@ -320,7 +328,7 @@ export default function Hero({ ready }) {
       </div>
 
       {/* Smooth Infinite Tech Stack Marquee Strip (continuous motion + item hover highlight) */}
-      <div className="marquee-edge-fade relative z-20 -mt-3 overflow-hidden border-t border-ink/5 bg-canvas/85 py-4 backdrop-blur-sm">
+      <div className="marquee-edge-fade relative z-20 mt-6 overflow-hidden border-t border-ink/5 bg-canvas/95 py-4 lg:-mt-3">
         <div className="animate-marquee-fast items-center gap-7 sm:gap-10">
           {[...STACK_STRIP, ...STACK_STRIP].map((item, idx) => {
             const Icon = item.icon;

@@ -18,7 +18,7 @@ export default function Projects({ onSelectProject }) {
     >
       <div
         aria-hidden="true"
-        className="lime-aura-soft animate-aura-breathe pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-[520px] max-w-[1160px]"
+        className="lime-aura-soft pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-[520px] max-w-[1160px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1120px] px-5 sm:px-8">

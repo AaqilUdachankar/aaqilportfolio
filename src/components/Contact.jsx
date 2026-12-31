@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download, Send, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { downloadResumePdf } from '../utils/generateResumePdf';
@@ -7,12 +7,6 @@ import { ScrollStaggerText, SplitWords } from './AnimatedText';
 import MagneticButton from './MagneticButton';
 
 export default function Contact() {
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end end'],
-  });
-  const auraScale = useTransform(scrollYProgress, [0, 1], [0.88, 1.08]);
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
@@ -47,40 +41,14 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      ref={sectionRef}
       className="relative overflow-hidden bg-canvas py-24 sm:py-32"
     >
-      <motion.div
+      <div
         aria-hidden="true"
-        style={{ scale: auraScale }}
-        className="lime-aura-cta animate-aura-breathe pointer-events-none absolute inset-0"
+        className="lime-aura-cta pointer-events-none absolute inset-0"
       />
 
       <div className="relative z-10 mx-auto max-w-[920px] px-5 text-center sm:px-8">
-        {/* Clear User Portrait Medallion in Contact Section */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 14 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-5 flex justify-center"
-        >
-          <div className="relative inline-flex items-center gap-4 rounded-full border border-ink/10 bg-surface/92 py-2 pl-2 pr-5 shadow-soft backdrop-blur-sm">
-            <img
-              src={PROFILE.portraitUrl}
-              alt={PROFILE.fullName}
-              className="h-14 w-14 rounded-full bg-subtle object-cover object-top sm:h-16 sm:w-16"
-            />
-            <div className="text-left">
-              <div className="text-sm font-semibold text-ink">{PROFILE.fullName}</div>
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
-                <span className="h-2 w-2 rounded-full bg-[#68C70A]" aria-hidden="true" />
-                <span>{PROFILE.availability}</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
         <h2 className="text-[clamp(2.25rem,6vw,4.5rem)] font-medium leading-[1.06] tracking-editorial text-ink">
           <SplitWords text="Let's Make It Happen" stagger={0.06} />
         </h2>

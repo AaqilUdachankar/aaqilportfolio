@@ -27,8 +27,9 @@ function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
             <img
               src={desktopSrc}
               alt={`${project.title} PC mockup`}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
           </div>
         </div>
@@ -44,15 +45,16 @@ function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
             <img
               src={mobileSrc}
               alt={`${project.title} mobile mockup`}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
           </div>
         </div>
       )}
 
       {project.liveUrl && (
-        <span className="absolute bottom-3 left-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-2 py-0.5 text-[8px] font-semibold text-surface shadow-md backdrop-blur-sm transition-colors group-hover:bg-lime group-hover:text-ink sm:bottom-4 sm:left-4 sm:px-3 sm:py-1 sm:text-[10px]">
+        <span className="absolute bottom-3 left-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/95 px-2 py-0.5 text-[8px] font-semibold text-surface shadow-md transition-colors group-hover:bg-lime group-hover:text-ink sm:bottom-4 sm:left-4 sm:px-3 sm:py-1 sm:text-[10px]">
           <span>{project.title.split(' ')[0]}</span>
           <ArrowUpRight className="h-2.5 w-2.5" />
         </span>
@@ -106,9 +108,8 @@ export default function ShowcaseCollage({ onSelectProject }) {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const stampRotate = useTransform(scrollYProgress, [0, 1], [-24, 32]);
-  const containerScale = useTransform(scrollYProgress, [0, 0.35, 0.85, 1], [0.94, 1, 1, 0.96]);
-  const containerY = useTransform(scrollYProgress, [0, 0.5, 1], [28, 0, -24]);
+  const stampRotate = useTransform(scrollYProgress, [0, 1], [-20, 24]);
+  const containerY = useTransform(scrollYProgress, [0, 0.5, 1], [18, 0, -16]);
 
   const zypher = PROJECTS[0];
   const plotwise = PROJECTS[1];
@@ -146,11 +147,11 @@ export default function ShowcaseCollage({ onSelectProject }) {
     <section ref={sectionRef} className="bg-canvas py-6 sm:py-10">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
         <motion.div
-          style={{ scale: containerScale, y: containerY }}
-          initial={{ opacity: 0, y: 34 }}
+          style={{ y: containerY }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="marquee-pause lime-showcase-gradient relative h-[430px] overflow-hidden rounded-[26px] px-3 shadow-card sm:h-[530px] sm:rounded-[32px] sm:px-7 lg:h-[580px]"
         >
           <div className="marquee-edge-fade-y grid h-full grid-cols-2 gap-3 sm:gap-6">
@@ -177,7 +178,7 @@ export default function ShowcaseCollage({ onSelectProject }) {
             whileHover={{ scale: 1.12 }}
             whileTap={{ scale: 0.92 }}
             aria-label="Scroll to Selected Works"
-            className="hidden md:flex absolute left-1/2 top-1/2 z-20 h-[78px] w-[78px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-ink/10 bg-surface/95 text-center shadow-xl backdrop-blur-sm"
+            className="hidden md:flex absolute left-1/2 top-1/2 z-20 h-[78px] w-[78px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-ink/10 bg-surface text-center shadow-xl"
           >
             <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-muted">
               Recent

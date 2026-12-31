@@ -15,23 +15,18 @@ export const PROFILE = {
   explorationNote: 'Currently exploring AI-powered full-stack development',
   heroSummary:
     'passionate about creating thoughtful digital experiences through design, clean code, and emerging AI technologies.',
-  email: 'aaqil.udachankar@gmail.com',
+  email: 'aaqiludachankar25@gmail.com',
   portraitUrl: portraitCutout,
   socials: [
     {
       label: 'LinkedIn',
       short: 'in',
-      href: 'https://www.linkedin.com',
+      href: 'https://www.linkedin.com/in/aaqiludachankar/',
     },
     {
       label: 'GitHub',
       short: 'gh',
-      href: 'https://github.com',
-    },
-    {
-      label: 'Instagram',
-      short: 'ig',
-      href: 'https://www.instagram.com',
+      href: 'https://github.com/AaqilUdachankar',
     },
   ],
 };

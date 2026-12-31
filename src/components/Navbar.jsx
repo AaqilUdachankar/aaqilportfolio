@@ -24,25 +24,64 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (menuOpen) {
+      const scrollY = window.scrollY;
+      body.dataset.scrollLockY = String(scrollY);
+      html.style.overflow = 'hidden';
+      body.style.overflow = 'hidden';
+      body.style.position = 'fixed';
+      body.style.top = `-${scrollY}px`;
+      body.style.left = '0';
+      body.style.right = '0';
+      body.style.width = '100%';
+    } else if (body.dataset.scrollLockY !== undefined) {
+      const savedY = Number(body.dataset.scrollLockY || '0');
+      delete body.dataset.scrollLockY;
+      const prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      html.style.overflow = '';
+      body.style.overflow = '';
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
+      window.scrollTo(0, savedY);
+      requestAnimationFrame(() => {
+        html.style.scrollBehavior = prevBehavior;
+      });
+    }
+
     return () => {
-      document.body.style.overflow = '';
+      html.style.overflow = '';
+      body.style.overflow = '';
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
     };
   }, [menuOpen]);
 
   const scrollToSection = (id) => {
     setMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
   };
 
   return (
     <>
       {/* Strictly clean 2-element top bar matching Inspo: Italic Wordmark Left + Circular Menu Icon Right */}
       <header
-        className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-canvas/80 backdrop-blur-md' : 'bg-transparent'
-        }`}
+        className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-canvas/80 backdrop-blur-md' : 'bg-transparent'
+          }`}
       >
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12">
           <a
@@ -83,12 +122,12 @@ export default function Navbar() {
               clipPath: 'inset(0% 0% 100% 0%)',
               transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
             }}
-            className="no-print fixed inset-0 z-40 flex flex-col justify-between bg-canvas px-6 pb-10 pt-24 text-ink sm:px-12"
+            className="no-print fixed inset-0 z-40 flex h-[100dvh] touch-none flex-col justify-between overflow-hidden overscroll-none bg-canvas px-6 pb-8 pt-20 text-ink sm:px-12 sm:pb-10 sm:pt-24"
           >
             <div className="lime-aura-soft pointer-events-none absolute inset-0" aria-hidden="true" />
 
             <div className="relative z-10 mx-auto w-full max-w-4xl">
-              <span className="mb-4 block font-serif text-lg italic text-muted">Navigation</span>
+              <span className="mb-3 block font-serif text-base italic text-muted sm:mb-4 sm:text-lg">Navigation</span>
               <div className="divide-y divide-ink/10 border-y border-ink/10">
                 {NAV_LINKS.map((link, idx) => (
                   <motion.a
@@ -104,7 +143,7 @@ export default function Navbar() {
                       y: 0,
                       transition: { delay: 0.06 + idx * 0.04, duration: 0.35 },
                     }}
-                    className="group flex items-center justify-between py-4 text-2xl font-medium tracking-tight transition-colors hover:text-muted sm:py-5 sm:text-4xl"
+                    className="group flex items-center justify-between py-3 text-xl font-medium tracking-tight transition-colors hover:text-muted sm:py-5 sm:text-4xl"
                   >
                     <span className="flex items-baseline gap-4">
                       <span className="font-mono text-xs text-muted">0{idx + 1}</span>

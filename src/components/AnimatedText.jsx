@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 
 export function SplitWords({
   text,
@@ -8,7 +8,7 @@ export function SplitWords({
   mutedFromIndex = Infinity,
   mutedClassName = 'text-muted/70',
   delay = 0,
-  stagger = 0.045,
+  stagger = 0.04,
   immediate = false,
   ready = true,
   justify = 'center',
@@ -30,14 +30,14 @@ export function SplitWords({
         return (
           <motion.span
             key={`${word}-${idx}`}
-            initial={{ y: 20, opacity: 0.12 }}
+            initial={{ y: 16, opacity: 0.15 }}
             animate={
               shouldAnimate
                 ? { y: 0, opacity: 1 }
-                : { y: 20, opacity: 0.12 }
+                : { y: 16, opacity: 0.15 }
             }
             transition={{
-              duration: 0.55,
+              duration: 0.45,
               delay: delay + idx * stagger,
               ease: [0.22, 1, 0.36, 1],
             }}
@@ -51,27 +51,6 @@ export function SplitWords({
   );
 }
 
-function ScrollStaggerWord({
-  word,
-  progress,
-  rangeStart,
-  rangeEnd,
-  className,
-  minOpacity = 0.18,
-}) {
-  const opacity = useTransform(progress, [rangeStart, rangeEnd], [minOpacity, 1]);
-  const y = useTransform(progress, [rangeStart, rangeEnd], [10, 0]);
-
-  return (
-    <motion.span
-      style={{ opacity, y }}
-      className={`inline-block will-change-transform ${className}`}
-    >
-      {word}
-    </motion.span>
-  );
-}
-
 export function ScrollStaggerText({
   text,
   className = '',
@@ -79,15 +58,12 @@ export function ScrollStaggerText({
   mutedFromIndex = Infinity,
   mutedClassName = 'text-muted/70',
   justify = 'center',
-  offset = ['start 0.92', 'center 0.58'],
 }) {
   const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset,
-  });
+  const inView = useInView(containerRef, { once: true, amount: 'some' });
   const words = text.split(' ');
   const justifyClass = justify === 'start' ? 'justify-start' : 'justify-center';
+  const stepDelay = Math.min(0.022, 0.36 / Math.max(words.length, 1));
 
   return (
     <span
@@ -95,18 +71,20 @@ export function ScrollStaggerText({
       className={`inline-flex flex-wrap ${justifyClass} gap-x-[0.26em] ${className}`}
     >
       {words.map((word, idx) => {
-        const start = (idx / words.length) * 0.68;
-        const end = Math.min(1, start + 0.32);
         const isMuted = idx >= mutedFromIndex;
         return (
-          <ScrollStaggerWord
+          <span
             key={`${word}-${idx}`}
-            word={word}
-            progress={scrollYProgress}
-            rangeStart={start}
-            rangeEnd={end}
-            className={`${wordClassName} ${isMuted ? mutedClassName : ''}`}
-          />
+            style={{
+              transitionDelay: inView ? `${idx * stepDelay}s` : '0s',
+              opacity: inView ? 1 : 0.2,
+              transform: inView ? 'translate3d(0, 0, 0)' : 'translate3d(0, 8px, 0)',
+            }}
+            className={`inline-block transition-[opacity,transform] duration-500 ease-editorial ${wordClassName} ${isMuted ? mutedClassName : ''
+              }`}
+          >
+            {word}
+          </span>
         );
       })}
     </span>
@@ -128,10 +106,10 @@ export function RevealLine({
   return (
     <div ref={containerRef} className={className}>
       <motion.div
-        initial={{ y: 24, opacity: 0 }}
-        animate={shouldAnimate ? { y: 0, opacity: 1 } : { y: 24, opacity: 0 }}
+        initial={{ y: 18, opacity: 0 }}
+        animate={shouldAnimate ? { y: 0, opacity: 1 } : { y: 18, opacity: 0 }}
         transition={{
-          duration: 0.65,
+          duration: 0.5,
           delay,
           ease: [0.22, 1, 0.36, 1],
         }}

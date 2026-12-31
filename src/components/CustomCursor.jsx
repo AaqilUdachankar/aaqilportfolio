@@ -5,6 +5,7 @@ export default function CustomCursor() {
   const prefersReduced = useReducedMotionPref();
   const dotRef = useRef(null);
   const ringRef = useRef(null);
+  const isClickingRef = useRef(false);
   const [enabled, setEnabled] = useState(false);
   const [cursorLabel, setCursorLabel] = useState('');
   const [isPointer, setIsPointer] = useState(false);
@@ -49,6 +50,31 @@ export default function CustomCursor() {
     let ringY = -100;
     let rafId = null;
 
+    const tick = () => {
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      ringX += dx * 0.22;
+      ringY += dy * 0.22;
+
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      }
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${isClickingRef.current ? 0.82 : 1
+          })`;
+      }
+
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
     const onMouseMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -58,40 +84,30 @@ export default function CustomCursor() {
       const cursorEl = target?.closest?.('[data-cursor]');
       const interactiveEl = target?.closest?.('a, button, [role="button"], input, textarea');
 
-      if (cursorEl) {
-        setCursorLabel(cursorEl.getAttribute('data-cursor') || '');
-        setIsPointer(true);
-      } else {
-        setCursorLabel('');
-        setIsPointer(Boolean(interactiveEl));
-      }
+      const nextLabel = cursorEl ? cursorEl.getAttribute('data-cursor') || '' : '';
+      const nextPointer = cursorEl ? true : Boolean(interactiveEl);
+
+      setCursorLabel((prev) => (prev === nextLabel ? prev : nextLabel));
+      setIsPointer((prev) => (prev === nextPointer ? prev : nextPointer));
+      scheduleTick();
     };
 
-    const onMouseDown = () => setIsClicking(true);
-    const onMouseUp = () => setIsClicking(false);
+    const onMouseDown = () => {
+      isClickingRef.current = true;
+      setIsClicking(true);
+      scheduleTick();
+    };
+    const onMouseUp = () => {
+      isClickingRef.current = false;
+      setIsClicking(false);
+      scheduleTick();
+    };
     const onMouseLeave = () => setVisible(false);
-
-    const tick = () => {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${
-          isClicking ? 0.82 : 1
-        })`;
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('mousedown', onMouseDown);
     window.addEventListener('mouseup', onMouseUp);
     document.addEventListener('mouseleave', onMouseLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
@@ -100,28 +116,26 @@ export default function CustomCursor() {
       document.removeEventListener('mouseleave', onMouseLeave);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [enabled, isClicking]);
+  }, [enabled]);
 
   if (!enabled) return null;
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[90] transition-opacity duration-300 ${
-        visible ? 'opacity-100' : 'opacity-0'
-      }`}
+      className={`pointer-events-none fixed inset-0 z-[90] transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'
+        }`}
     >
       <div
         ref={ringRef}
-        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-200 ease-editorial ${
-          cursorLabel
+        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-200 ease-editorial ${cursorLabel
             ? 'h-16 w-16 border-ink bg-ink text-surface shadow-lg'
             : isClicking
               ? 'h-11 w-11 border-[#68C70A] bg-lime/35'
               : isPointer
                 ? 'h-10 w-10 border-[#77D916] bg-lime/20'
                 : 'h-7 w-7 border-ink/30 bg-transparent'
-        }`}
+          }`}
       >
         {cursorLabel && (
           <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em]">
@@ -132,9 +146,8 @@ export default function CustomCursor() {
 
       <div
         ref={dotRef}
-        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#68C70A] transition-opacity duration-200 ${
-          cursorLabel ? 'opacity-0' : 'opacity-100'
-        }`}
+        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#68C70A] transition-opacity duration-200 ${cursorLabel ? 'opacity-0' : 'opacity-100'
+          }`}
       />
     </div>
   );

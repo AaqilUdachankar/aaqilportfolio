@@ -12,9 +12,8 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
   const parallaxY = useTransform(
     scrollYProgress,
     [0, 1],
-    index % 2 === 0 ? [24, -24] : [42, -16]
+    index % 2 === 0 ? [16, -16] : [24, -10]
   );
-  const cardScale = useTransform(scrollYProgress, [0, 0.35, 0.85, 1], [0.95, 1, 1, 0.97]);
 
   const visualContent = (
     <>
@@ -23,7 +22,7 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
       </div>
 
       {project.liveUrl && (
-        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-lime group-hover:text-ink">
+        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/95 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md transition-all duration-300 group-hover:scale-105 group-hover:bg-lime group-hover:text-ink">
           <span>Visit Site</span>
           <ArrowUpRight className="h-3 w-3" />
         </span>
@@ -34,19 +33,19 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
   return (
     <motion.article
       ref={cardRef}
-      initial={{ opacity: 0, y: 36, scale: 0.96 }}
+      style={{ y: parallaxY }}
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
-        duration: 0.65,
-        delay: (index % 2) * 0.1,
+        duration: 0.6,
+        delay: (index % 2) * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="project-card group flex flex-col"
     >
-      {/* Natural Aspect Ratio Container with Scroll Parallax, Hover Lift & Direct Live Redirect */}
+      {/* Natural Aspect Ratio Container with Hover Lift & Direct Live Redirect */}
       <motion.div
-        style={{ y: parallaxY, scale: cardScale }}
         whileHover={{ y: -6 }}
         whileTap={{ scale: 0.98 }}
         transition={{ type: 'spring', stiffness: 320, damping: 24 }}

@@ -48,8 +48,8 @@
     radial-gradient(ellipse 96% 68% at 50% 50%, rgba(162, 242, 34, 0.9) 0%, rgba(184, 249, 77, 0.5) 48%, rgba(244, 245, 243, 0) 82%);
 }
 
-.lime-showcase-gradient {
-  background: linear-gradient(135deg, #B5F746 0%, #8CE319 52%, #A9F432 100%);
+.lime-showcase-gradient-unused {
+  display: none;
 }
 
 /* Portrait bottom soft fade mask */
@@ -140,6 +140,8 @@
 .animate-marquee-fast {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: marquee-left 26s linear infinite;
 }
 
@@ -148,6 +150,7 @@
   flex-direction: column;
   height: max-content;
   will-change: transform;
+  backface-visibility: hidden;
   animation: marquee-up 34s linear infinite;
 }
 
@@ -156,15 +159,24 @@
   flex-direction: column;
   height: max-content;
   will-change: transform;
+  backface-visibility: hidden;
   animation: marquee-down 34s linear infinite;
 }
 
-.marquee-pause:hover .animate-marquee-left,
-.marquee-pause:hover .animate-marquee-right,
-.marquee-pause:hover .animate-marquee-fast,
-.marquee-pause:hover .animate-marquee-up,
-.marquee-pause:hover .animate-marquee-down {
-  animation-play-state: paused;
+.lime-showcase-gradient {
+  background: linear-gradient(135deg, #B5F746 0%, #8CE319 52%, #A9F432 100%);
+  contain: layout paint;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .marquee-pause:hover .animate-marquee-left,
+  .marquee-pause:hover .animate-marquee-right,
+  .marquee-pause:hover .animate-marquee-fast,
+  .marquee-pause:hover .animate-marquee-up,
+  .marquee-pause:hover .animate-marquee-down {
+    animation-play-state: paused;
+  }
 }
 
 .marquee-edge-fade-y {
@@ -174,10 +186,6 @@
 
 .animate-float-gentle {
   animation: float-gentle 4.8s ease-in-out infinite;
-}
-
-.animate-aura-breathe {
-  animation: aura-breathe 7s ease-in-out infinite;
 }
 
 /* Edge fade mask for marquees */

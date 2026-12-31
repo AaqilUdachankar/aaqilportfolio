@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/experience';
 import { PROFILE } from '../data/profile';
 import { RevealLine, ScrollStaggerText, SplitWords } from './AnimatedText';
@@ -9,7 +9,6 @@ import StudioPortrait from './StudioPortrait';
 const SOCIAL_ICONS = {
   LinkedIn: Linkedin,
   GitHub: Github,
-  Instagram: Instagram,
 };
 
 export default function About() {
@@ -20,9 +19,10 @@ export default function About() {
   });
   const cardY = useTransform(scrollYProgress, [0, 1], [32, -32]);
   const cardRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-1.5, 0, 1.5]);
+  const cardScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.95, 1, 0.98]);
 
   return (
-    <section id="about" ref={sectionRef} className="bg-canvas py-20 sm:py-28">
+    <section id="about" ref={sectionRef} className="overflow-hidden bg-canvas py-20 sm:py-28">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <div className="text-center">
           <RevealLine>
@@ -43,7 +43,7 @@ export default function About() {
         <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Dark Obsidian Portrait Card with Scroll Parallax & Hover Lift */}
           <motion.div
-            style={{ y: cardY, rotate: cardRotate }}
+            style={{ y: cardY, rotate: cardRotate, scale: cardScale }}
             initial={{ opacity: 0, x: -32 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -113,14 +113,14 @@ export default function About() {
                 <ScrollStaggerText
                   text="I'm passionate about the intersection of design and technology. I enjoy understanding how people interact with digital products and transforming those insights into clean, intuitive, and functional experiences."
                   justify="start"
-                  offset={['start 0.94', 'center 0.64']}
+                  offset={['start 0.96', 'start 0.68']}
                 />
               </p>
               <p className="text-muted">
                 <ScrollStaggerText
                   text="From crafting interfaces in Figma to developing responsive applications with React and integrating Gen AI features into full-stack products, I enjoy exploring every stage of the digital creation process. I'm constantly experimenting, learning, and building things that solve meaningful problems."
                   justify="start"
-                  offset={['start 0.94', 'center 0.66']}
+                  offset={['start 0.96', 'start 0.72']}
                 />
               </p>
             </div>
