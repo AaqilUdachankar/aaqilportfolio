@@ -9,7 +9,9 @@ export default function StudioPortrait({ variant = 'hero', className = '' }) {
       <img
         src={PROFILE.portraitUrl}
         alt={`${PROFILE.fullName} — UI/UX Designer & Frontend Developer`}
-        decoding="async"
+        loading="eager"
+        decoding={variant === 'hero' ? 'sync' : 'async'}
+        fetchPriority={variant === 'hero' ? 'high' : 'auto'}
         onError={() => setImgFailed(true)}
         className={`select-none object-contain object-bottom portrait-fade-mask grayscale ${variant === 'dark' ? 'brightness-110 contrast-105' : 'contrast-105'
           } ${className}`}

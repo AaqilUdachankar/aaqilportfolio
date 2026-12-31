@@ -1,20 +1,8 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 
 export default function ProjectCard({ project, onOpenProject, index = 0 }) {
-  const cardRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start end', 'end start'],
-  });
-  const parallaxY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    index % 2 === 0 ? [16, -16] : [24, -10]
-  );
-
   const visualContent = (
     <>
       <div className="aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-ink/6">
@@ -22,7 +10,7 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
       </div>
 
       {project.liveUrl && (
-        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/95 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md transition-all duration-300 group-hover:scale-105 group-hover:bg-lime group-hover:text-ink">
+        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/95 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md transition-transform duration-200 group-hover:scale-105 group-hover:bg-lime group-hover:text-ink">
           <span>Visit Site</span>
           <ArrowUpRight className="h-3 w-3" />
         </span>
@@ -32,24 +20,21 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
 
   return (
     <motion.article
-      ref={cardRef}
-      style={{ y: parallaxY }}
-      initial={{ opacity: 0, y: 28, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
-        duration: 0.6,
-        delay: (index % 2) * 0.08,
+        duration: 0.5,
+        delay: (index % 2) * 0.07,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="project-card group flex flex-col"
     >
-      {/* Natural Aspect Ratio Container with Hover Lift & Direct Live Redirect */}
       <motion.div
-        whileHover={{ y: -6 }}
-        whileTap={{ scale: 0.98 }}
+        whileHover={{ y: -5 }}
+        whileTap={{ scale: 0.985 }}
         transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-        className="relative overflow-hidden rounded-[22px] border border-ink/8 bg-surface p-2.5 shadow-soft transition-shadow duration-500 ease-editorial group-hover:shadow-card sm:p-3"
+        className="relative overflow-hidden rounded-[22px] border border-ink/8 bg-surface p-2.5 shadow-soft transition-shadow duration-300 group-hover:shadow-card sm:p-3"
       >
         {project.liveUrl ? (
           <a
@@ -81,7 +66,6 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
         )}
       </motion.div>
 
-      {/* Bottom Title + Tags & Live Link */}
       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
           {project.liveUrl ? (

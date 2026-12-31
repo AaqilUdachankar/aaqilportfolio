@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download, Send, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { downloadResumePdf } from '../utils/generateResumePdf';
 import { ScrollStaggerText, SplitWords } from './AnimatedText';
 import MagneticButton from './MagneticButton';
 
@@ -24,7 +23,6 @@ export default function Contact() {
   };
 
   const handleDownloadResume = () => {
-    downloadResumePdf();
     setDownloaded(true);
     setTimeout(() => setDownloaded(false), 2500);
   };
@@ -109,8 +107,9 @@ export default function Contact() {
             ·
           </span>
 
-          <motion.button
-            type="button"
+          <motion.a
+            href={PROFILE.resumeUrl}
+            download={PROFILE.resumeFileName}
             onClick={handleDownloadResume}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.92 }}
@@ -127,7 +126,7 @@ export default function Contact() {
                 <span>Download Resume</span>
               </>
             )}
-          </motion.button>
+          </motion.a>
         </motion.div>
 
         <AnimatePresence initial={false}>

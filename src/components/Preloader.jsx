@@ -17,7 +17,7 @@ export default function Preloader({ onComplete }) {
     const timer = setTimeout(() => {
       setVisible(false);
       onComplete?.();
-    }, 480);
+    }, 280);
 
     return () => clearTimeout(timer);
   }, [prefersReduced, onComplete]);
@@ -30,7 +30,7 @@ export default function Preloader({ onComplete }) {
           initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           exit={{
             clipPath: 'inset(0% 0% 100% 0%)',
-            transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
           }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-canvas px-6 text-ink"
           aria-hidden="true"

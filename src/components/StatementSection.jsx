@@ -22,7 +22,7 @@ const LEFT_PILLS = [
     splashX: -1,
     splashY: 0,
     arcOffsetClass: 'lg:-translate-x-6',
-    delay: 0.12,
+    delay: 0.1,
   },
   {
     label: 'User Research',
@@ -32,7 +32,7 @@ const LEFT_PILLS = [
     splashX: -1,
     splashY: 1,
     arcOffsetClass: 'lg:translate-x-4',
-    delay: 0.2,
+    delay: 0.16,
   },
 ];
 
@@ -45,7 +45,7 @@ const RIGHT_PILLS = [
     splashX: 1,
     splashY: -1,
     arcOffsetClass: 'lg:-translate-x-5',
-    delay: 0.08,
+    delay: 0.06,
   },
   {
     label: 'Gen AI & Full-Stack',
@@ -55,7 +55,7 @@ const RIGHT_PILLS = [
     splashX: 1,
     splashY: 0,
     arcOffsetClass: 'lg:translate-x-6',
-    delay: 0.16,
+    delay: 0.12,
   },
   {
     label: 'GSAP Motion',
@@ -65,41 +65,24 @@ const RIGHT_PILLS = [
     splashX: 1,
     splashY: 1,
     arcOffsetClass: 'lg:-translate-x-4',
-    delay: 0.24,
+    delay: 0.18,
   },
 ];
 
-function SplashPill({ pill, index, progress, isActive, onToggle, isLgUp }) {
+function SplashPill({ pill, isActive, onToggle, isLgUp }) {
   const Icon = pill.icon;
-  const mobileSpreadX = index === 0 ? -12 : index === 1 ? 12 : 0;
-
-  // Radial inside-to-outside splash motion + 3D perspective flare tied to scroll on ALL viewports
-  const x = useTransform(
-    progress,
-    [0, 0.5, 1],
-    isLgUp ? [-pill.splashX * 28, 0, pill.splashX * 16] : [-mobileSpreadX * 0.8, 0, mobileSpreadX]
-  );
-  const y = useTransform(
-    progress,
-    [0, 0.5, 1],
-    isLgUp ? [-pill.splashY * 20, 0, pill.splashY * 14] : [pill.splashY * -12, 0, pill.splashY * 10]
-  );
-  const rotateY = useTransform(
-    progress,
-    [0, 0.5, 1],
-    isLgUp ? [-pill.splashX * 18, -pill.splashX * 6, pill.splashX * 5] : [-12, 0, 12]
-  );
-  const scale = useTransform(progress, [0, 0.45, 1], [0.85, 1, 1.03]);
   const targetRotate = isLgUp ? pill.baseRotate : pill.baseRotate * 0.45;
 
   return (
-    <div className={pill.arcOffsetClass} style={{ perspective: 900 }}>
-      <motion.div
+    <div className={pill.arcOffsetClass}>
+      <motion.button
+        type="button"
+        onClick={onToggle}
         initial={{
           opacity: 0,
-          scale: 0.6,
-          x: isLgUp ? -pill.splashX * 72 : 0,
-          y: isLgUp ? -pill.splashY * 32 : pill.splashY * -18,
+          scale: 0.65,
+          x: isLgUp ? -pill.splashX * 64 : 0,
+          y: isLgUp ? -pill.splashY * 28 : pill.splashY * -14,
           rotate: targetRotate * 0.4,
         }}
         whileInView={{
@@ -110,34 +93,28 @@ function SplashPill({ pill, index, progress, isActive, onToggle, isLgUp }) {
           rotate: targetRotate,
         }}
         viewport={{ once: true, amount: 'some' }}
+        whileHover={{ scale: 1.08, rotate: 0 }}
+        whileTap={{ scale: 0.94 }}
         transition={{
           type: 'spring',
           stiffness: 220,
           damping: 20,
           delay: pill.delay,
         }}
+        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium shadow-soft transition-colors sm:gap-2.5 sm:px-3.5 sm:py-2 sm:text-xs ${
+          isActive
+            ? 'border-[#68C70A] bg-lime/25 text-ink'
+            : 'border-ink/8 bg-surface text-ink'
+        }`}
       >
-        <motion.button
-          type="button"
-          onClick={onToggle}
-          style={{ x, y, rotateY, scale }}
-          whileHover={{ scale: 1.08, rotate: 0 }}
-          whileTap={{ scale: 0.92 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 20 }}
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium shadow-soft transition-colors sm:gap-2.5 sm:px-3.5 sm:py-2 sm:text-xs ${isActive
-              ? 'border-[#68C70A] bg-lime/25 text-ink'
-              : 'border-ink/8 bg-surface text-ink'
-            }`}
+        <span
+          className={`flex h-4 w-4 items-center justify-center rounded-full text-white sm:h-5 sm:w-5 ${pill.color}`}
+          aria-hidden="true"
         >
-          <span
-            className={`flex h-4 w-4 items-center justify-center rounded-full text-white sm:h-5 sm:w-5 ${pill.color}`}
-            aria-hidden="true"
-          >
-            <Icon className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
-          </span>
-          <span>{pill.label}</span>
-        </motion.button>
-      </motion.div>
+          <Icon className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+        </span>
+        <span>{pill.label}</span>
+      </motion.button>
     </div>
   );
 }
@@ -161,18 +138,21 @@ export default function StatementSection() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
+  const leftGroupX = useTransform(scrollYProgress, [0, 0.5, 1], isLgUp ? [22, 0, -14] : [8, 0, -8]);
+  const rightGroupX = useTransform(scrollYProgress, [0, 0.5, 1], isLgUp ? [-22, 0, 14] : [-8, 0, 8]);
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden bg-canvas py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:col-span-3 lg:flex-col lg:items-start lg:gap-8">
-            {LEFT_PILLS.map((pill, idx) => (
+          <motion.div
+            style={{ x: leftGroupX }}
+            className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:col-span-3 lg:flex-col lg:items-start lg:gap-8"
+          >
+            {LEFT_PILLS.map((pill) => (
               <SplashPill
                 key={pill.label}
                 pill={pill}
-                index={idx}
-                progress={scrollYProgress}
                 isLgUp={isLgUp}
                 isActive={selectedPill === pill.label}
                 onToggle={() =>
@@ -180,7 +160,7 @@ export default function StatementSection() {
                 }
               />
             ))}
-          </div>
+          </motion.div>
 
           <div className="text-center lg:col-span-6">
             <RevealLine>
@@ -192,18 +172,18 @@ export default function StatementSection() {
                 mutedFromIndex={9}
                 mutedClassName="text-muted/70"
                 justify="center"
-                offset={['start 0.96', 'start 0.64']}
               />
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:col-span-3 lg:flex-col lg:items-end lg:gap-8">
-            {RIGHT_PILLS.map((pill, idx) => (
+          <motion.div
+            style={{ x: rightGroupX }}
+            className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:col-span-3 lg:flex-col lg:items-end lg:gap-8"
+          >
+            {RIGHT_PILLS.map((pill) => (
               <SplashPill
                 key={pill.label}
                 pill={pill}
-                index={idx}
-                progress={scrollYProgress}
                 isLgUp={isLgUp}
                 isActive={selectedPill === pill.label}
                 onToggle={() =>
@@ -211,7 +191,7 @@ export default function StatementSection() {
                 }
               />
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

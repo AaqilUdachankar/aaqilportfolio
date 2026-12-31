@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { downloadResumePdf } from '../utils/generateResumePdf';
 
 const NAV_LINKS = [
   { id: 'hero', label: 'Home' },
@@ -80,7 +79,7 @@ export default function Navbar() {
     <>
       {/* Strictly clean 2-element top bar matching Inspo: Italic Wordmark Left + Circular Menu Icon Right */}
       <header
-        className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-canvas/80 backdrop-blur-md' : 'bg-transparent'
+        className={`no-print fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${scrolled ? 'border-b border-ink/6 bg-canvas/95' : 'bg-transparent'
           }`}
       >
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12">
@@ -100,7 +99,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/12 bg-surface/85 text-ink shadow-sm backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-ink/30"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/12 bg-surface/95 text-ink shadow-sm transition-transform duration-200 hover:scale-105 hover:border-ink/30"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -165,14 +164,15 @@ export default function Navbar() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => downloadResumePdf()}
+                <a
+                  href={PROFILE.resumeUrl}
+                  download={PROFILE.resumeFileName}
+                  onClick={() => setMenuOpen(false)}
                   className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface px-5 py-3 text-xs font-semibold text-ink transition-colors hover:border-ink/35"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Resume PDF</span>
-                </button>
+                </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
                   className="inline-flex items-center gap-2 rounded-full bg-obsidian px-6 py-3 text-xs font-semibold text-surface transition-colors hover:bg-ink"

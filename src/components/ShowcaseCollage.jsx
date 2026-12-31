@@ -10,7 +10,7 @@ function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
   const tileContent = (
     <>
       {/* PC / Desktop Mockup Frame */}
-      <div className="w-[90%] overflow-hidden rounded-[12px] border border-black/12 bg-[#1B1D1A] p-1 shadow-card sm:rounded-[18px] sm:p-2">
+      <div className="w-[90%] overflow-hidden rounded-[12px] border border-black/12 bg-[#1B1D1A] p-1 shadow-sm sm:rounded-[18px] sm:p-2">
         <div className="overflow-hidden rounded-[8px] bg-white sm:rounded-[12px]">
           <div className="flex items-center justify-between border-b border-black/8 bg-white px-2 py-1 sm:px-3 sm:py-1.5">
             <div className="flex items-center gap-1">
@@ -27,7 +27,7 @@ function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
             <img
               src={desktopSrc}
               alt={`${project.title} PC mockup`}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
@@ -37,7 +37,7 @@ function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
 
       {/* Paired Mobile Mockup for the same project */}
       {mobileSrc && (
-        <div className="absolute right-0 bottom-0 z-20 w-[26%] min-w-[44px] max-w-[122px] overflow-hidden rounded-[10px] border-[2.5px] border-[#1A1C19] bg-[#161815] shadow-[0_18px_36px_-10px_rgba(22,24,21,0.52)] transition-transform duration-500 ease-editorial group-hover:-translate-y-1.5 group-hover:rotate-[-1.5deg] sm:rounded-[18px] sm:border-[3.5px]">
+        <div className="absolute right-0 bottom-0 z-20 w-[26%] min-w-[44px] max-w-[122px] overflow-hidden rounded-[10px] border-[2.5px] border-[#1A1C19] bg-[#161815] shadow-md transition-transform duration-300 ease-editorial group-hover:-translate-y-1.5 group-hover:rotate-[-1.5deg] sm:rounded-[18px] sm:border-[3.5px]">
           <div className="flex justify-center bg-[#161815] py-0.5 sm:py-1">
             <span className="h-0.5 w-3.5 rounded-full bg-white/30 sm:h-1 sm:w-5" />
           </div>
@@ -45,7 +45,7 @@ function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
             <img
               src={mobileSrc}
               alt={`${project.title} mobile mockup`}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
@@ -154,7 +154,7 @@ export default function ShowcaseCollage({ onSelectProject }) {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="marquee-pause lime-showcase-gradient relative h-[430px] overflow-hidden rounded-[26px] px-3 shadow-card sm:h-[530px] sm:rounded-[32px] sm:px-7 lg:h-[580px]"
         >
-          <div className="marquee-edge-fade-y grid h-full grid-cols-2 gap-3 sm:gap-6">
+          <div className="grid h-full grid-cols-2 gap-3 sm:gap-6">
             <div className="h-full overflow-hidden">
               <div className="animate-marquee-up gap-3 pb-3 sm:gap-6 sm:pb-6">
                 {renderColumnTrack(upColumnItems, 'up')}
@@ -167,6 +167,16 @@ export default function ShowcaseCollage({ onSelectProject }) {
               </div>
             </div>
           </div>
+
+          {/* Lightweight GPU top/bottom edge fade strips replacing full-grid mask-image */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 bg-gradient-to-b from-[#A9F432]/90 to-transparent sm:h-14"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#99E924]/90 to-transparent sm:h-14"
+          />
 
           <motion.a
             href="#projects"

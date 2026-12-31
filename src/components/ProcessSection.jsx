@@ -38,24 +38,13 @@ export default function ProcessSection() {
   const [isMdUp, setIsMdUp] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
   );
-  const [isLgUp, setIsLgUp] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
-  );
 
   useEffect(() => {
     const mqMd = window.matchMedia('(min-width: 768px)');
-    const mqLg = window.matchMedia('(min-width: 1024px)');
-    const sync = () => {
-      setIsMdUp(mqMd.matches);
-      setIsLgUp(mqLg.matches);
-    };
+    const sync = () => setIsMdUp(mqMd.matches);
     sync();
     mqMd.addEventListener('change', sync);
-    mqLg.addEventListener('change', sync);
-    return () => {
-      mqMd.removeEventListener('change', sync);
-      mqLg.removeEventListener('change', sync);
-    };
+    return () => mqMd.removeEventListener('change', sync);
   }, []);
 
   const intern = EXPERIENCE_ITEMS[0];
@@ -65,21 +54,8 @@ export default function ProcessSection() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const cardsY = useTransform(scrollYProgress, [0, 1], isMdUp ? [28, -28] : [14, -14]);
-  const card0OffsetY = useTransform(scrollYProgress, [0, 1], [20, -18]);
-  const card0Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-6, -3.5, -1]);
-  const card1OffsetY = useTransform(scrollYProgress, [0, 1], [14, -12]);
-  const card1Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.96, 1.02, 0.98]);
-  const card2OffsetY = useTransform(scrollYProgress, [0, 1], [-14, 22]);
-  const card2Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [6, 3.5, 1]);
-  const mobCardLeftX = useTransform(scrollYProgress, [0, 0.5, 1], [-10, 0, 8]);
-  const mobCardRightX = useTransform(scrollYProgress, [0, 0.5, 1], [10, 0, -8]);
-  const mobCardRotateA = useTransform(scrollYProgress, [0, 0.5, 1], [-3, -1.5, 0.5]);
-  const mobCardRotateB = useTransform(scrollYProgress, [0, 0.5, 1], [3, 1.5, -0.5]);
-  const expLeftY = useTransform(scrollYProgress, [0, 1], [18, -18]);
-  const expRightY = useTransform(scrollYProgress, [0, 1], [26, -12]);
-  const expMobLeftX = useTransform(scrollYProgress, [0, 0.5, 1], [-12, 0, 6]);
-  const expMobRightX = useTransform(scrollYProgress, [0, 0.5, 1], [12, 0, -6]);
+  const cardsY = useTransform(scrollYProgress, [0, 1], isMdUp ? [24, -24] : [10, -10]);
+  const expY = useTransform(scrollYProgress, [0, 1], isMdUp ? [18, -18] : [8, -8]);
 
   return (
     <section
@@ -147,25 +123,11 @@ export default function ProcessSection() {
 
           {PROCESS_STEPS.map((step, idx) => {
             const isSelected = activeStep === step.num;
-            const parallaxStyle = isLgUp
-              ? idx === 0
-                ? { y: card0OffsetY, rotate: card0Rotate }
-                : idx === 1
-                  ? { y: card1OffsetY, scale: card1Scale }
-                  : { y: card2OffsetY, rotate: card2Rotate }
-              : isMdUp
-                ? undefined
-                : idx === 0
-                  ? { x: mobCardLeftX, rotate: mobCardRotateA }
-                  : idx === 1
-                    ? { x: mobCardRightX, scale: card1Scale }
-                    : { x: mobCardLeftX, rotate: mobCardRotateB };
             const targetRotate = isMdUp ? step.rotateDeg : idx === 0 ? -1.5 : idx === 2 ? 1.5 : 0;
             const mobileLayerClass = idx === 0 ? 'z-30' : idx === 1 ? 'z-20' : 'z-10';
             return (
               <div key={step.num} className={`relative ${mobileLayerClass} ${step.offsetClass}`}>
-                <motion.div style={parallaxStyle}>
-                  <motion.article
+                <motion.article
                     onClick={() => setActiveStep(step.num)}
                     role="button"
                     tabIndex={0}
@@ -209,7 +171,6 @@ export default function ProcessSection() {
                       </p>
                     </div>
                   </motion.article>
-                </motion.div>
 
                 {/* Mobile-only animated hand-drawn lime loop connector bridging both card borders cleanly */}
                 {idx < PROCESS_STEPS.length - 1 && (
@@ -259,8 +220,9 @@ export default function ProcessSection() {
         </motion.div>
 
         {/* Two Highlighted Experience & Achievement Cards */}
-        <div
+        <motion.div
           id="experience"
+          style={{ y: expY }}
           className="mt-24 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7"
         >
           {/* Card 1: UI/UX & Frontend Intern */}
@@ -274,8 +236,7 @@ export default function ProcessSection() {
                 setHighlightedExp('intern');
               }
             }}
-            style={isMdUp ? { y: expLeftY } : { x: expMobLeftX, scale: card1Scale }}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             whileHover={{ y: -6, scale: 1.01 }}
@@ -346,8 +307,7 @@ export default function ProcessSection() {
                 setHighlightedExp('hackvyuha');
               }
             }}
-            style={isMdUp ? { y: expRightY } : { x: expMobRightX, scale: card1Scale }}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             whileHover={{ y: -6, scale: 1.01 }}
@@ -401,7 +361,7 @@ export default function ProcessSection() {
               </span>
             </div>
           </motion.article>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

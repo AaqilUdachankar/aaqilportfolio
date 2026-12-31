@@ -1,4 +1,5 @@
 import portraitCutout from '../assets/portrait-cutout.webp';
+import resumePdf from '../assets/Aaqil_U_Resume.pdf';
 
 export const PROFILE = {
   wordmark: 'Aaqil Udachankar',
@@ -17,6 +18,8 @@ export const PROFILE = {
     'passionate about creating thoughtful digital experiences through design, clean code, and emerging AI technologies.',
   email: 'aaqiludachankar25@gmail.com',
   portraitUrl: portraitCutout,
+  resumeUrl: resumePdf,
+  resumeFileName: 'Aaqil_Udachankar_Resume.pdf',
   socials: [
     {
       label: 'LinkedIn',

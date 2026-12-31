@@ -75,11 +75,11 @@ export default function Hero({ ready }) {
     offset: ['start start', 'end start'],
   });
 
-  const headlineY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 76] : [0, 36]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, -36] : [0, -18]);
-  const overlayDiffY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 112] : [0, 54]);
-  const sideLeftY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 36] : [0, -8]);
-  const sideRightY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 22] : [0, -10]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 68] : [0, 32]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, -32] : [0, -16]);
+  const overlayDiffY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 100] : [0, 48]);
+  const sideLeftY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 32] : [0, 0]);
+  const sideRightY = useTransform(scrollYProgress, [0, 1], isLgUp ? [0, 20] : [0, 0]);
 
   useLayoutEffect(() => {
     const updateOverlayPosition = () => {
@@ -173,7 +173,7 @@ export default function Hero({ ready }) {
         </motion.div>
 
         {/* 3-6-3 Grid: Big portrait overlaps ~20% into lower headline on mobile, tablet & desktop with white masked overlap */}
-        <div className="relative z-20 -mt-[42px] grid grid-cols-1 items-center gap-4 sm:-mt-[54px] lg:-mt-[72px] lg:grid-cols-12 lg:gap-4">
+        <div className="relative z-20 -mt-[50px] grid grid-cols-1 items-center gap-4 sm:-mt-[60px] lg:-mt-[72px] lg:grid-cols-12 lg:gap-4">
           {/* Left Side (3 cols) */}
           <motion.div
             style={{ y: sideLeftY }}
@@ -245,7 +245,7 @@ export default function Hero({ ready }) {
           >
             <div
               ref={portraitBoxRef}
-              className="relative h-[355px] w-[360px] sm:h-[440px] sm:w-[465px] lg:h-[520px] lg:w-[555px]"
+              className="relative h-[365px] w-[365px] sm:h-[445px] sm:w-[465px] lg:h-[520px] lg:w-[555px]"
             >
               <StudioPortrait variant="hero" className="relative z-10 h-full w-full" />
 
