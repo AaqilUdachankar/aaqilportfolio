@@ -64,9 +64,13 @@ export default function Hero({ ready }) {
     offset: ['start start', 'end start'],
   });
 
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 75]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -35]);
-  const overlayDiffY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 82]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const overlayDiffY = useTransform(scrollYProgress, [0, 1], [0, 122]);
+  const sideLeftY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const sideRightY = useTransform(scrollYProgress, [0, 1], [0, 26]);
+  const auraScale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
+  const auraY = useTransform(scrollYProgress, [0, 1], [0, 48]);
 
   useLayoutEffect(() => {
     const updateOverlayPosition = () => {
@@ -110,9 +114,10 @@ export default function Hero({ ready }) {
       ref={heroRef}
       className="relative overflow-hidden bg-canvas pt-20 pb-2 text-ink sm:pt-24"
     >
-      {/* Full-bleed vibrant chartreuse/lime aura matching inspo */}
-      <div
+      {/* Full-bleed vibrant chartreuse/lime aura matching inspo with scroll scale & drift */}
+      <motion.div
         aria-hidden="true"
+        style={{ scale: auraScale, y: auraY }}
         className="lime-aura-hero animate-aura-breathe pointer-events-none absolute inset-x-0 top-14 h-[580px] w-full sm:top-16 sm:h-[680px]"
       />
 
@@ -163,6 +168,7 @@ export default function Hero({ ready }) {
         <div className="relative z-20 mt-2 grid grid-cols-1 items-center gap-6 lg:-mt-[72px] lg:grid-cols-12 lg:gap-4">
           {/* Left Side (3 cols) */}
           <motion.div
+            style={{ y: sideLeftY }}
             initial={{ opacity: 0, x: -24 }}
             animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
             transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
@@ -278,6 +284,7 @@ export default function Hero({ ready }) {
 
           {/* Right Side (3 cols) */}
           <motion.div
+            style={{ y: sideRightY }}
             initial={{ opacity: 0, x: 24 }}
             animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
             transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
@@ -312,17 +319,17 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
-      {/* Smooth Infinite Tech Stack Marquee Strip */}
-      <div className="marquee-pause marquee-edge-fade relative z-20 -mt-3 overflow-hidden border-t border-ink/5 bg-canvas/85 py-5 backdrop-blur-sm">
-        <div className="animate-marquee-fast items-center gap-12 sm:gap-16">
+      {/* Smooth Infinite Tech Stack Marquee Strip (continuous motion + item hover highlight) */}
+      <div className="marquee-edge-fade relative z-20 -mt-3 overflow-hidden border-t border-ink/5 bg-canvas/85 py-4 backdrop-blur-sm">
+        <div className="animate-marquee-fast items-center gap-7 sm:gap-10">
           {[...STACK_STRIP, ...STACK_STRIP].map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={`${item.name}-${idx}`}
-                className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold tracking-tight text-ink/40 transition-colors hover:text-ink/85 sm:text-sm"
+                className="group/tech inline-flex shrink-0 cursor-default items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-tight text-ink/45 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-lime/30 hover:text-ink sm:text-sm"
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4 transition-transform duration-200 group-hover/tech:scale-110" />
                 <span>{item.name}</span>
               </div>
             );

@@ -8,6 +8,7 @@ import ShowcaseCollage from './components/ShowcaseCollage';
 import StatementSection from './components/StatementSection';
 import ProcessSection from './components/ProcessSection';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -25,6 +26,14 @@ export default function App() {
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
+  }, []);
+
+  const handleSelectProject = useCallback((project) => {
+    if (project?.liveUrl) {
+      window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setSelectedProject(project);
   }, []);
 
   return (
@@ -50,10 +59,11 @@ export default function App() {
 
         <main id="main-content">
           <Hero ready={preloaderDone} />
-          <ShowcaseCollage onSelectProject={setSelectedProject} />
+          <ShowcaseCollage onSelectProject={handleSelectProject} />
           <StatementSection />
           <ProcessSection />
-          <Projects onSelectProject={setSelectedProject} />
+          <Projects onSelectProject={handleSelectProject} />
+          <Skills />
           <About />
           <Contact />
         </main>

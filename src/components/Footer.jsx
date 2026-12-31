@@ -17,8 +17,9 @@ export default function Footer() {
     target: footerRef,
     offset: ['start end', 'end end'],
   });
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [48, 0]);
-  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.7], [0.25, 1]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [68, 0]);
+  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.75], [0.16, 1]);
 
   const scrollTo = (id) => {
     if (id === 'hero') {
@@ -60,7 +61,7 @@ export default function Footer() {
         className="mt-6 select-none overflow-hidden px-3 pb-3 text-center sm:mt-8 sm:pb-4"
       >
         <motion.div
-          style={{ y: wordmarkY, opacity: wordmarkOpacity }}
+          style={{ y: wordmarkY, scale: wordmarkScale, opacity: wordmarkOpacity }}
           className="whitespace-nowrap font-serif text-[clamp(2.85rem,12.8vw,11.8rem)] italic leading-[0.98] tracking-tight text-ink"
         >
           {PROFILE.fullName}

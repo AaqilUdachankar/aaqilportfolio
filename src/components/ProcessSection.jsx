@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Award, Briefcase, Cpu } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/experience';
-import { RevealLine, SplitWords } from './AnimatedText';
+import { RevealLine, ScrollStaggerText, SplitWords } from './AnimatedText';
 
 const PROCESS_STEPS = [
   {
@@ -42,7 +42,15 @@ export default function ProcessSection() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const cardsY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const cardsY = useTransform(scrollYProgress, [0, 1], [32, -32]);
+  const card0OffsetY = useTransform(scrollYProgress, [0, 1], [24, -22]);
+  const card0Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-8, -4, -1]);
+  const card1OffsetY = useTransform(scrollYProgress, [0, 1], [18, -14]);
+  const card1Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 1.02, 0.97]);
+  const card2OffsetY = useTransform(scrollYProgress, [0, 1], [-18, 26]);
+  const card2Rotate = useTransform(scrollYProgress, [0, 0.5, 1], [8, 4, 1]);
+  const expLeftY = useTransform(scrollYProgress, [0, 1], [22, -22]);
+  const expRightY = useTransform(scrollYProgress, [0, 1], [34, -14]);
 
   return (
     <section
@@ -110,8 +118,18 @@ export default function ProcessSection() {
 
           {PROCESS_STEPS.map((step, idx) => {
             const isSelected = activeStep === step.num;
+            const parallaxStyle =
+              idx === 0
+                ? { y: card0OffsetY, rotate: card0Rotate }
+                : idx === 1
+                  ? { y: card1OffsetY, scale: card1Scale }
+                  : { y: card2OffsetY, rotate: card2Rotate };
             return (
-              <div key={step.num} className={`relative ${step.offsetClass}`}>
+              <motion.div
+                key={step.num}
+                style={parallaxStyle}
+                className={`relative ${step.offsetClass}`}
+              >
                 <motion.article
                   onClick={() => setActiveStep(step.num)}
                   role="button"
@@ -122,7 +140,7 @@ export default function ProcessSection() {
                       setActiveStep(step.num);
                     }
                   }}
-                  initial={{ opacity: 0, y: 34, rotate: 0 }}
+                  initial={{ opacity: 0, y: 36, rotate: 0 }}
                   whileInView={{ opacity: 1, y: 0, rotate: step.rotateDeg }}
                   viewport={{ once: true, amount: 'some' }}
                   whileHover={{ y: -10, scale: 1.03, rotate: 0, zIndex: 40 }}
@@ -154,11 +172,15 @@ export default function ProcessSection() {
                       <RevealLine delay={0.12 + idx * 0.08}>{step.title}</RevealLine>
                     </h3>
                     <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
-                      {step.description}
+                      <ScrollStaggerText
+                        text={step.description}
+                        justify="start"
+                        offset={['start 0.94', 'center 0.65']}
+                      />
                     </p>
                   </div>
                 </motion.article>
-              </div>
+              </motion.div>
             );
           })}
         </motion.div>
@@ -179,6 +201,7 @@ export default function ProcessSection() {
                 setHighlightedExp('intern');
               }
             }}
+            style={{ y: expLeftY }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -206,7 +229,11 @@ export default function ProcessSection() {
             </div>
 
             <p className="relative z-10 mt-5 text-base font-medium leading-relaxed text-ink sm:text-[17px]">
-              {intern.description}
+              <ScrollStaggerText
+                text={intern.description}
+                justify="start"
+                offset={['start 0.94', 'center 0.65']}
+              />
             </p>
 
             <div className="relative z-10 mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-ink/8 pt-5">
@@ -246,6 +273,7 @@ export default function ProcessSection() {
                 setHighlightedExp('hackvyuha');
               }
             }}
+            style={{ y: expRightY }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
@@ -276,7 +304,11 @@ export default function ProcessSection() {
             </div>
 
             <p className="relative z-10 mt-5 text-base font-medium leading-relaxed text-ink sm:text-[17px]">
-              {hackathon.description}
+              <ScrollStaggerText
+                text={hackathon.description}
+                justify="start"
+                offset={['start 0.94', 'center 0.65']}
+              />
             </p>
 
             <div className="relative z-10 mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-ink/8 pt-5">

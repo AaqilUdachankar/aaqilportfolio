@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/experience';
 import { PROFILE } from '../data/profile';
-import { RevealLine, SplitWords } from './AnimatedText';
+import { RevealLine, ScrollStaggerText, SplitWords } from './AnimatedText';
 import StudioPortrait from './StudioPortrait';
 
 const SOCIAL_ICONS = {
@@ -18,7 +18,8 @@ export default function About() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const cardY = useTransform(scrollYProgress, [0, 1], [24, -24]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [32, -32]);
+  const cardRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-1.5, 0, 1.5]);
 
   return (
     <section id="about" ref={sectionRef} className="bg-canvas py-20 sm:py-28">
@@ -42,8 +43,8 @@ export default function About() {
         <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Dark Obsidian Portrait Card with Scroll Parallax & Hover Lift */}
           <motion.div
-            style={{ y: cardY }}
-            initial={{ opacity: 0, x: -28 }}
+            style={{ y: cardY, rotate: cardRotate }}
+            initial={{ opacity: 0, x: -32 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -101,35 +102,34 @@ export default function About() {
 
           {/* Right Bio Paragraphs + Interactive Experience Hairline Table */}
           <motion.div
-            initial={{ opacity: 0, x: 28 }}
+            initial={{ opacity: 0, x: 32 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col justify-between lg:col-span-7"
           >
             <div className="space-y-4 text-sm leading-relaxed text-ink/80 sm:text-base">
-              <RevealLine>
-                <p>
-                  I&apos;m passionate about the intersection of design and technology. I enjoy
-                  understanding how people interact with digital products and transforming those
-                  insights into clean, intuitive, and functional experiences.
-                </p>
-              </RevealLine>
-              <RevealLine delay={0.08}>
-                <p className="text-muted">
-                  From crafting interfaces in Figma to developing responsive applications with React
-                  and integrating Gen AI features into full-stack products, I enjoy exploring
-                  every stage of the digital creation process. I&apos;m constantly experimenting,
-                  learning, and building things that solve meaningful problems.
-                </p>
-              </RevealLine>
+              <p>
+                <ScrollStaggerText
+                  text="I'm passionate about the intersection of design and technology. I enjoy understanding how people interact with digital products and transforming those insights into clean, intuitive, and functional experiences."
+                  justify="start"
+                  offset={['start 0.94', 'center 0.64']}
+                />
+              </p>
+              <p className="text-muted">
+                <ScrollStaggerText
+                  text="From crafting interfaces in Figma to developing responsive applications with React and integrating Gen AI features into full-stack products, I enjoy exploring every stage of the digital creation process. I'm constantly experimenting, learning, and building things that solve meaningful problems."
+                  justify="start"
+                  offset={['start 0.94', 'center 0.66']}
+                />
+              </p>
             </div>
 
             <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
               {EXPERIENCE_ITEMS.map((item, idx) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 'some' }}
                   whileHover={{ x: 6 }}

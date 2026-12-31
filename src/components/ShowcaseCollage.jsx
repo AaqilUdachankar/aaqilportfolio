@@ -3,112 +3,98 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 
-function VerticalDesktopTile({ project, imageOverride, onSelectProject }) {
-  const src = imageOverride || project.desktopImage;
+function VerticalProjectDuoTile({ project, imageOverride, onSelectProject }) {
+  const desktopSrc = imageOverride || project.desktopImage;
+  const mobileSrc = project.mobileImage;
+
+  const tileContent = (
+    <>
+      {/* PC / Desktop Mockup Frame */}
+      <div className="w-[90%] overflow-hidden rounded-[12px] border border-black/12 bg-[#1B1D1A] p-1 shadow-card sm:rounded-[18px] sm:p-2">
+        <div className="overflow-hidden rounded-[8px] bg-white sm:rounded-[12px]">
+          <div className="flex items-center justify-between border-b border-black/8 bg-white px-2 py-1 sm:px-3 sm:py-1.5">
+            <div className="flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF5F56]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFBD2E]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#27C93F]" />
+            </div>
+            <span className="max-w-[96px] truncate font-mono text-[7px] text-black/55 sm:max-w-[190px] sm:text-[9px]">
+              {project.domainLabel}
+            </span>
+            <span className="w-3 sm:w-4" />
+          </div>
+          <div className="aspect-[16/10] w-full overflow-hidden">
+            <img
+              src={desktopSrc}
+              alt={`${project.title} PC mockup`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Paired Mobile Mockup for the same project */}
+      {mobileSrc && (
+        <div className="absolute right-0 bottom-0 z-20 w-[26%] min-w-[44px] max-w-[122px] overflow-hidden rounded-[10px] border-[2.5px] border-[#1A1C19] bg-[#161815] shadow-[0_18px_36px_-10px_rgba(22,24,21,0.52)] transition-transform duration-500 ease-editorial group-hover:-translate-y-1.5 group-hover:rotate-[-1.5deg] sm:rounded-[18px] sm:border-[3.5px]">
+          <div className="flex justify-center bg-[#161815] py-0.5 sm:py-1">
+            <span className="h-0.5 w-3.5 rounded-full bg-white/30 sm:h-1 sm:w-5" />
+          </div>
+          <div className="aspect-[9/16] w-full overflow-hidden rounded-b-[7px] bg-white sm:rounded-b-[13px]">
+            <img
+              src={mobileSrc}
+              alt={`${project.title} mobile mockup`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
+            />
+          </div>
+        </div>
+      )}
+
+      {project.liveUrl && (
+        <span className="absolute bottom-3 left-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-2 py-0.5 text-[8px] font-semibold text-surface shadow-md backdrop-blur-sm transition-colors group-hover:bg-lime group-hover:text-ink sm:bottom-4 sm:left-4 sm:px-3 sm:py-1 sm:text-[10px]">
+          <span>{project.title.split(' ')[0]}</span>
+          <ArrowUpRight className="h-2.5 w-2.5" />
+        </span>
+      )}
+    </>
+  );
+
   return (
     <motion.div
       whileHover={{ y: -4, scale: 1.015 }}
       whileTap={{ scale: 0.98 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className="group relative w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#1B1D1A] p-1 shadow-card sm:rounded-[18px] sm:p-2"
+      className="group relative w-full pb-2.5 pr-1.5 sm:pb-4 sm:pr-3"
     >
-      <div
-        role="button"
-        tabIndex={0}
-        data-cursor="VIEW"
-        onClick={() => onSelectProject(project)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onSelectProject(project);
-          }
-        }}
-        aria-label={`Open ${project.title} desktop preview`}
-        className="overflow-hidden rounded-[8px] bg-white sm:rounded-[12px]"
-      >
-        <div className="flex items-center justify-between border-b border-black/8 bg-white px-2 py-1 sm:px-3 sm:py-1.5">
-          <div className="flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5F56]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FFBD2E]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#27C93F]" />
-          </div>
-          <span className="max-w-[110px] truncate font-mono text-[7px] text-black/55 sm:max-w-[200px] sm:text-[9px]">
-            {project.domainLabel}
-          </span>
-          <span className="w-3 sm:w-4" />
-        </div>
-        <div className="aspect-[16/10] w-full overflow-hidden">
-          <img
-            src={src}
-            alt={`${project.title} desktop screenshot`}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
-          />
-        </div>
-      </div>
-
-      {project.liveUrl && (
+      {project.liveUrl ? (
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="absolute right-2.5 bottom-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-2 py-0.5 text-[8px] font-semibold text-surface shadow-md transition-colors hover:bg-lime hover:text-ink sm:right-4 sm:bottom-4 sm:px-3 sm:py-1 sm:text-[10px]"
+          data-cursor="VIEW"
+          aria-label={`Visit ${project.title} live website`}
+          className="relative block"
         >
-          <span>{project.title.split(' ')[0]}</span>
-          <ArrowUpRight className="h-2.5 w-2.5" />
+          {tileContent}
         </a>
-      )}
-    </motion.div>
-  );
-}
-
-function VerticalMobileTile({ project, onSelectProject }) {
-  return (
-    <motion.div
-      whileHover={{ y: -5, scale: 1.03 }}
-      whileTap={{ scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className="group relative w-[46%] max-w-[168px] shrink-0 overflow-hidden rounded-[14px] border-[2.5px] border-[#1A1C19] bg-white shadow-card sm:rounded-[22px] sm:border-[3.5px]"
-    >
-      <div
-        role="button"
-        tabIndex={0}
-        data-cursor="VIEW"
-        onClick={() => onSelectProject(project)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onSelectProject(project);
-          }
-        }}
-        aria-label={`Open ${project.title} mobile preview`}
-        className="w-full"
-      >
-        <div className="flex justify-center bg-white pt-1 pb-0.5 sm:pt-1.5 sm:pb-1">
-          <span className="h-0.5 w-4 rounded-full bg-[#1A1C19]/85 sm:h-1 sm:w-6" />
-        </div>
-        <div className="aspect-[9/16] w-full overflow-hidden">
-          <img
-            src={project.mobileImage}
-            alt={`${project.title} mobile screenshot`}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-105"
-          />
-        </div>
-      </div>
-
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          aria-label={`Visit ${project.title}`}
-          className="absolute right-1.5 bottom-1.5 z-20 flex h-5 w-5 items-center justify-center rounded-full bg-obsidian/90 text-surface shadow transition-colors hover:bg-lime hover:text-ink sm:right-2.5 sm:bottom-2.5 sm:h-6 sm:w-6"
+      ) : (
+        <div
+          role="button"
+          tabIndex={0}
+          data-cursor="VIEW"
+          onClick={() => onSelectProject(project)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectProject(project);
+            }
+          }}
+          aria-label={`Open ${project.title} desktop and mobile preview`}
+          className="relative"
         >
-          <ArrowUpRight className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
-        </a>
+          {tileContent}
+        </div>
       )}
     </motion.div>
   );
@@ -120,8 +106,9 @@ export default function ShowcaseCollage({ onSelectProject }) {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const stampRotate = useTransform(scrollYProgress, [0, 1], [-18, 22]);
-  const containerScale = useTransform(scrollYProgress, [0, 0.35, 1], [0.96, 1, 0.985]);
+  const stampRotate = useTransform(scrollYProgress, [0, 1], [-24, 32]);
+  const containerScale = useTransform(scrollYProgress, [0, 0.35, 0.85, 1], [0.94, 1, 1, 0.96]);
+  const containerY = useTransform(scrollYProgress, [0, 0.5, 1], [28, 0, -24]);
 
   const zypher = PROJECTS[0];
   const plotwise = PROJECTS[1];
@@ -131,80 +118,48 @@ export default function ShowcaseCollage({ onSelectProject }) {
   const mentora = PROJECTS[5];
   const collabEditor = PROJECTS[6];
 
-  // Column 1 scrolls bottom-to-top (down -> up)
   const upColumnItems = [
-    { kind: 'desktop', project: zypher, imageOverride: zypher.gallery[0].src },
-    { kind: 'mobile-pair', projects: [mentora, innovax] },
-    { kind: 'desktop', project: plotwise },
-    { kind: 'mobile-pair', projects: [zypher, spylt] },
-    { kind: 'desktop', project: collabEditor },
-  ];
+    { project: zypher, imageOverride: zypher?.gallery?.[0]?.src },
+    { project: innovax },
+    { project: plotwise },
+    { project: collabEditor },
+  ].filter((item) => item.project);
 
-  // Column 2 scrolls top-to-bottom (up -> down)
   const downColumnItems = [
-    { kind: 'mobile-pair', projects: [plotwise, collabEditor] },
-    { kind: 'desktop', project: velnovax },
-    { kind: 'mobile-pair', projects: [velnovax, zypher] },
-    { kind: 'desktop', project: mentora },
-    { kind: 'desktop', project: innovax },
-    { kind: 'desktop', project: spylt },
-  ];
+    { project: velnovax },
+    { project: mentora },
+    { project: spylt },
+    { project: zypher, imageOverride: zypher?.gallery?.[3]?.src },
+  ].filter((item) => item.project);
 
   const renderColumnTrack = (items, keyPrefix) =>
-    [...items, ...items].map((item, idx) => {
-      if (item.kind === 'desktop' && item.project) {
-        return (
-          <VerticalDesktopTile
-            key={`${keyPrefix}-d-${item.project.id}-${idx}`}
-            project={item.project}
-            imageOverride={item.imageOverride}
-            onSelectProject={onSelectProject}
-          />
-        );
-      }
-
-      if (item.kind === 'mobile-pair') {
-        const pair = (item.projects || []).filter(Boolean);
-        if (!pair.length) return null;
-        return (
-          <div
-            key={`${keyPrefix}-mp-${idx}`}
-            className="flex items-center justify-center gap-2 sm:gap-5"
-          >
-            {pair.map((proj) => (
-              <VerticalMobileTile
-                key={`${keyPrefix}-m-${proj.id}-${idx}`}
-                project={proj}
-                onSelectProject={onSelectProject}
-              />
-            ))}
-          </div>
-        );
-      }
-
-      return null;
-    });
+    [...items, ...items].map((item, idx) => (
+      <VerticalProjectDuoTile
+        key={`${keyPrefix}-${item.project.id}-${idx}`}
+        project={item.project}
+        imageOverride={item.imageOverride}
+        onSelectProject={onSelectProject}
+      />
+    ));
 
   return (
     <section ref={sectionRef} className="bg-canvas py-6 sm:py-10">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
         <motion.div
-          style={{ scale: containerScale }}
-          initial={{ opacity: 0, y: 28 }}
+          style={{ scale: containerScale, y: containerY }}
+          initial={{ opacity: 0, y: 34 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="marquee-pause lime-showcase-gradient relative h-[430px] overflow-hidden rounded-[26px] px-3 shadow-card sm:h-[530px] sm:rounded-[32px] sm:px-7 lg:h-[580px]"
         >
           <div className="marquee-edge-fade-y grid h-full grid-cols-2 gap-3 sm:gap-6">
-            {/* Left track: scrolls continuously from down to up */}
             <div className="h-full overflow-hidden">
               <div className="animate-marquee-up gap-3 pb-3 sm:gap-6 sm:pb-6">
                 {renderColumnTrack(upColumnItems, 'up')}
               </div>
             </div>
 
-            {/* Right track: scrolls continuously from up to down */}
             <div className="h-full overflow-hidden">
               <div className="animate-marquee-down gap-3 pb-3 sm:gap-6 sm:pb-6">
                 {renderColumnTrack(downColumnItems, 'down')}

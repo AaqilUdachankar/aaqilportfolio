@@ -9,12 +9,32 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
     target: cardRef,
     offset: ['start end', 'end start'],
   });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const parallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    index % 2 === 0 ? [24, -24] : [42, -16]
+  );
+  const cardScale = useTransform(scrollYProgress, [0, 0.35, 0.85, 1], [0.95, 1, 1, 0.97]);
+
+  const visualContent = (
+    <>
+      <div className="aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-ink/6">
+        <ProjectVisual type={project.visualType} />
+      </div>
+
+      {project.liveUrl && (
+        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-lime group-hover:text-ink">
+          <span>Visit Site</span>
+          <ArrowUpRight className="h-3 w-3" />
+        </span>
+      )}
+    </>
+  );
 
   return (
     <motion.article
       ref={cardRef}
-      initial={{ opacity: 0, y: 34, scale: 0.97 }}
+      initial={{ opacity: 0, y: 36, scale: 0.96 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
@@ -24,58 +44,67 @@ export default function ProjectCard({ project, onOpenProject, index = 0 }) {
       }}
       className="project-card group flex flex-col"
     >
-      {/* Natural Aspect Ratio Container with Hover Lift & Tactile Tap */}
+      {/* Natural Aspect Ratio Container with Scroll Parallax, Hover Lift & Direct Live Redirect */}
       <motion.div
-        style={{ y: parallaxY }}
+        style={{ y: parallaxY, scale: cardScale }}
         whileHover={{ y: -6 }}
         whileTap={{ scale: 0.98 }}
         transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-        data-cursor="VIEW"
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpenProject(project)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onOpenProject(project);
-          }
-        }}
-        aria-label={`Open ${project.title} details`}
         className="relative overflow-hidden rounded-[22px] border border-ink/8 bg-surface p-2.5 shadow-soft transition-shadow duration-500 ease-editorial group-hover:shadow-card sm:p-3"
       >
-        <div className="aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-ink/6">
-          <ProjectVisual type={project.visualType} />
-        </div>
-
-        {/* Floating Visit Live Site Badge placed cleanly in top-right */}
-        {project.liveUrl && (
-          <motion.a
+        {project.liveUrl ? (
+          <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
+            data-cursor="VIEW"
             aria-label={`Visit live site for ${project.title}`}
-            className="absolute right-5 top-5 z-20 inline-flex items-center gap-1 rounded-full bg-obsidian/90 px-3.5 py-1.5 text-[10px] font-semibold text-surface shadow-md backdrop-blur-sm transition-colors duration-300 hover:bg-lime hover:text-ink"
+            className="block"
           >
-            <span>Visit Site</span>
-            <ArrowUpRight className="h-3 w-3" />
-          </motion.a>
+            {visualContent}
+          </a>
+        ) : (
+          <div
+            data-cursor="VIEW"
+            role="button"
+            tabIndex={0}
+            onClick={() => onOpenProject(project)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpenProject(project);
+              }
+            }}
+            aria-label={`Open ${project.title} preview`}
+          >
+            {visualContent}
+          </div>
         )}
       </motion.div>
 
-      {/* Bottom Title + Tags & Visit Link */}
+      {/* Bottom Title + Tags & Live Link */}
       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.95 }}
-            onClick={() => onOpenProject(project)}
-            className="text-left text-base font-medium tracking-tight text-ink transition-colors hover:text-muted sm:text-lg"
-          >
-            {project.title}
-          </motion.button>
+          {project.liveUrl ? (
+            <motion.a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileTap={{ scale: 0.95 }}
+              className="text-left text-base font-medium tracking-tight text-ink transition-colors hover:text-muted sm:text-lg"
+            >
+              {project.title}
+            </motion.a>
+          ) : (
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={() => onOpenProject(project)}
+              className="text-left text-base font-medium tracking-tight text-ink transition-colors hover:text-muted sm:text-lg"
+            >
+              {project.title}
+            </motion.button>
+          )}
 
           {project.liveUrl && (
             <motion.a

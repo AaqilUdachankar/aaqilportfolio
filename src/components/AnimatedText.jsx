@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 
 export function SplitWords({
   text,
@@ -11,16 +11,19 @@ export function SplitWords({
   stagger = 0.045,
   immediate = false,
   ready = true,
+  justify = 'center',
+  once = true,
 }) {
   const containerRef = useRef(null);
-  const inView = useInView(containerRef, { once: true, amount: 'some' });
+  const inView = useInView(containerRef, { once: immediate ? true : once, amount: 'some' });
   const shouldAnimate = immediate ? ready : inView;
   const words = text.split(' ');
+  const justifyClass = justify === 'start' ? 'justify-start' : 'justify-center';
 
   return (
     <span
       ref={containerRef}
-      className={`inline-flex flex-wrap justify-center gap-x-[0.26em] ${className}`}
+      className={`inline-flex flex-wrap ${justifyClass} gap-x-[0.26em] ${className}`}
     >
       {words.map((word, idx) => {
         const isMuted = idx >= mutedFromIndex;
@@ -48,15 +51,78 @@ export function SplitWords({
   );
 }
 
+function ScrollStaggerWord({
+  word,
+  progress,
+  rangeStart,
+  rangeEnd,
+  className,
+  minOpacity = 0.18,
+}) {
+  const opacity = useTransform(progress, [rangeStart, rangeEnd], [minOpacity, 1]);
+  const y = useTransform(progress, [rangeStart, rangeEnd], [10, 0]);
+
+  return (
+    <motion.span
+      style={{ opacity, y }}
+      className={`inline-block will-change-transform ${className}`}
+    >
+      {word}
+    </motion.span>
+  );
+}
+
+export function ScrollStaggerText({
+  text,
+  className = '',
+  wordClassName = '',
+  mutedFromIndex = Infinity,
+  mutedClassName = 'text-muted/70',
+  justify = 'center',
+  offset = ['start 0.92', 'center 0.58'],
+}) {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset,
+  });
+  const words = text.split(' ');
+  const justifyClass = justify === 'start' ? 'justify-start' : 'justify-center';
+
+  return (
+    <span
+      ref={containerRef}
+      className={`inline-flex flex-wrap ${justifyClass} gap-x-[0.26em] ${className}`}
+    >
+      {words.map((word, idx) => {
+        const start = (idx / words.length) * 0.68;
+        const end = Math.min(1, start + 0.32);
+        const isMuted = idx >= mutedFromIndex;
+        return (
+          <ScrollStaggerWord
+            key={`${word}-${idx}`}
+            word={word}
+            progress={scrollYProgress}
+            rangeStart={start}
+            rangeEnd={end}
+            className={`${wordClassName} ${isMuted ? mutedClassName : ''}`}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
 export function RevealLine({
   children,
   className = '',
   delay = 0,
   immediate = false,
   ready = true,
+  once = true,
 }) {
   const containerRef = useRef(null);
-  const inView = useInView(containerRef, { once: true, amount: 'some' });
+  const inView = useInView(containerRef, { once: immediate ? true : once, amount: 'some' });
   const shouldAnimate = immediate ? ready : inView;
 
   return (

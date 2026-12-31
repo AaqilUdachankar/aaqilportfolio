@@ -1,12 +1,18 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download, Send, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { downloadResumePdf } from '../utils/generateResumePdf';
-import { RevealLine, SplitWords } from './AnimatedText';
+import { ScrollStaggerText, SplitWords } from './AnimatedText';
 import MagneticButton from './MagneticButton';
 
 export default function Contact() {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end end'],
+  });
+  const auraScale = useTransform(scrollYProgress, [0, 1], [0.88, 1.08]);
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
@@ -41,17 +47,19 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      ref={sectionRef}
       className="relative overflow-hidden bg-canvas py-24 sm:py-32"
     >
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ scale: auraScale }}
         className="lime-aura-cta animate-aura-breathe pointer-events-none absolute inset-0"
       />
 
       <div className="relative z-10 mx-auto max-w-[920px] px-5 text-center sm:px-8">
         {/* Clear User Portrait Medallion in Contact Section */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 12 }}
+          initial={{ opacity: 0, scale: 0.9, y: 14 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -77,12 +85,13 @@ export default function Contact() {
           <SplitWords text="Let's Make It Happen" stagger={0.06} />
         </h2>
 
-        <RevealLine delay={0.14}>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink/75 sm:text-[15px]">
-            always open to new opportunities, collaborations, and creative challenges.
-            Let&apos;s work together to bring your ideas to life
-          </p>
-        </RevealLine>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink/75 sm:text-[15px]">
+          <ScrollStaggerText
+            text="always open to new opportunities, collaborations, and creative challenges. Let's work together to bring your ideas to life"
+            justify="center"
+            offset={['start 0.95', 'end 0.88']}
+          />
+        </p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
